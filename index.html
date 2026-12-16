@@ -1,289 +1,2880 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Imhanze Solomon | Microbiologist & Educator</title>
-    
-    <!-- Premium Sans-Serif Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=M+PLUS+Code+Latin:wght@100..700&display=swap" rel="stylesheet">
-    
-    <!-- External CSS -->
-    <link rel="stylesheet" href="portfolio.css">
-    <link rel="shortcut icon" href="images/portrait2.png" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imhanze Solomon — Microbiology Graduate, Educator & Founder of Grandmaster Academy</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Unified Neo-Grotesque Font (Inter) + Editorial Script Accent (Instrument Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js';
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      query,
+      orderBy,
+    } from 'https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyBZ-ZcCZYpWGrx1UKvxwSFF5B2zmzCRGEc',
+      authDomain: 'grandmaster-academy-blog.firebaseapp.com',
+      projectId: 'grandmaster-academy-blog',
+      storageBucket: 'grandmaster-academy-blog.firebasestorage.app',
+      messagingSenderId: '985499500869',
+      appId: '1:985499500869:web:8c6131c01525e4c6a67e2c',
+      measurementId: 'G-Z94SS4FYPF',
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const postsCol = collection(db, 'posts');
+
+    window.FirebaseBlogCMS = {
+      async fetchPosts() {
+        const q = query(postsCol, orderBy('date', 'desc'));
+        const snap = await getDocs(q);
+        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      },
+      async createPost(postData) {
+        const ref = await addDoc(postsCol, postData);
+        return { id: ref.id, ...postData };
+      },
+      async editPost(postId, postData) {
+        await updateDoc(doc(db, 'posts', postId), postData);
+      },
+      async removePost(postId) {
+        await deleteDoc(doc(db, 'posts', postId));
+      },
+      login(email, password) {
+        return signInWithEmailAndPassword(auth, email, password);
+      },
+      logout() {
+        return signOut(auth);
+      },
+      watchAuth(callback) {
+        return onAuthStateChanged(auth, callback);
+      },
+    };
+  </script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FFFFFF',
+            surface: '#F4F4F5',
+            hairline: '#E5E5E5',
+            ink: '#0A0A0A',
+            slateWarm: '#666666',
+            forest: '#0A0A0A',
+            forestLight: '#262626',
+            periwinkle: '#F4F4F5',
+            periwinkleInk: '#0A0A0A',
+          },
+          fontFamily: {
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            script: ['Instrument Serif', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            handwriting: ['Instrument Serif', 'Georgia', 'serif'],
+          },
+          borderRadius: {
+            card: '12px',
+            deck: '16px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --canvas: #FFFFFF;
+      --surface: #F4F4F5;
+      --hairline: #E5E5E5;
+      --ink: #0A0A0A;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body, button, input, select, textarea, code, pre {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Unified tight-tracked neo-grotesque display headings */
+    .font-editorial {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    /* Editorial italic serif/script accent for expressive highlights */
+    .font-script {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .miller-wordmark {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      line-height: 0.88;
+    }
+
+    /* Full-width gradient service numbers */
+    .service-number-clip {
+      display: inline-block;
+      font-size: clamp(2.75rem, 5vw, 4.25rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      background: linear-gradient(135deg, #A3AAB4 0%, #8EAE9C 52%, #9AA8D0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0.78;
+      /* Keep the complete service number visible on every screen size. */
+      clip-path: none;
+      -webkit-clip-path: none;
+      white-space: nowrap;
+      overflow: visible;
+      user-select: none;
+    }
+
+    /* Smooth bottom-to-top scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Back to top button */
+    #btn-back-to-top {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    #btn-back-to-top.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Mobile Left Drawer + Dark Opacity Overlay */
+    .mobile-drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer-panel {
+      transform: translateX(-100%);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .mobile-drawer-panel.is-open {
+      transform: translateX(0);
+    }
+
+    /* Smooth accordion transition for FAQ */
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item[data-open='true'] .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel > div {
+      overflow: hidden;
+    }
+
+    .faq-item[data-open='true'] .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-plus {
+      transition: transform 0.22s ease;
+    }
+
+    /* Archival Resume Sheet matching reference layout with forest, terracotta red & slate-blue accents */
+    .resume-archival-sheet {
+      background-color: #FFFFFF;
+      color: #1F2328;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      box-shadow: 0 24px 60px -28px rgba(10, 25, 22, 0.28);
+    }
+
+    .resume-accent {
+      color: #1B4332;
+    }
+
+    .resume-link-accent {
+      color: #3652A4;
+    }
+
+    .resume-red {
+      color: #B83B2B;
+    }
+
+    .resume-clickable {
+      color: #3652A4;
+      text-decoration: underline;
+      text-decoration-color: rgba(54, 82, 164, 0.35);
+      text-underline-offset: 2px;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+
+    .resume-clickable:hover {
+      color: #B83B2B;
+      text-decoration-color: currentColor;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-reveal {
+      animation: pageReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Rich article typography (unified Inter) */
+    .article-prose h3 {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      color: #0A0A0A;
+      margin-top: 1.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .article-prose p {
+      color: #262626;
+      line-height: 1.72;
+      margin-bottom: 1rem;
+      font-size: 0.975rem;
+    }
+
+    .article-prose ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .article-prose ul li {
+      position: relative;
+      padding-left: 1.25rem;
+      line-height: 1.65;
+      margin-bottom: 0.45rem;
+      color: #262626;
+    }
+
+    .article-prose ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: #0A0A0A;
+    }
+
+    @media print {
+      @page {
+        margin: 10mm 12mm;
+        size: A4 portrait;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #0A0A0A !important;
+        font-size: 9pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print,
+      body > header,
+      body > footer,
+      #toast-container,
+      #modal-root,
+      #mobile-drawer-backdrop,
+      #mobile-drawer-panel,
+      #btn-back-to-top {
+        display: none !important;
+      }
+      /* Keep the resume name, social handles, and contact links in printed PDFs. */
+      .resume-print-header,
+      main .resume-print-header {
+        display: flex !important;
+        visibility: visible !important;
+        position: static !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        margin-top: 0 !important;
+        margin-bottom: 2mm !important;
+      }
+      .resume-print-header,
+      .resume-print-header * {
+        visibility: visible !important;
+      }
+      .resume-print-header a {
+        display: inline !important;
+        color: #3652A4 !important;
+        text-decoration: none !important;
+        overflow-wrap: anywhere !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .resume-frame-wrap {
+        background: transparent !important;
+        padding: 0 !important;
+        border: none !important;
+      }
+      .print-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 6mm 8mm !important;
+        max-width: 100% !important;
+        background: #FFFFFF !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+      a {
+        text-decoration: none !important;
+        color: inherit !important;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="bg-canvas text-ink min-h-screen flex flex-col selection:bg-ink selection:text-white">
+  <!-- Minimalist Sticky Top Header with Book Session CTA -->
+  <header class="no-print sticky top-0 z-30 border-b border-hairline bg-white/95 backdrop-blur-md">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <a href="#/" class="text-xs font-bold tracking-tight text-ink">
+        Imhanze®
+      </a>
 
-    <!-- 1. HERO SECTION -->
-    <section id="hero" class="hero">
-        <div class="hero-bg-text">SOLOMON</div>
-        <div class="hero-content">
-            <h1 class="hero-name">Imhanze Solomon</h1>
-            <div class="hero-img-wrapper">
-                <img src="images/portrait1.png" alt="Imhanze Solomon Portrait">
-            </div>
-        </div>
-    </section>
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-slateWarm" aria-label="Primary">
+        <a href="#/" data-nav="home" class="hover:text-ink transition-colors">Home</a>
+        <a href="#/about" data-nav="about" class="hover:text-ink transition-colors">About</a>
+        <a href="#/blog" data-nav="blog" class="hover:text-ink transition-colors">Blog</a>
+        <a href="#/resume" data-nav="resume" class="hover:text-ink transition-colors">Resume</a>
+      </nav>
 
-    <!-- MAIN PAGE WRAPPER (Grid and Content) -->
-    <div class="page-wrapper">
-        
-        <!-- Architectural 4-column background lines -->
-        <div class="bg-grid">
-            <span></span><span></span><span></span><span></span>
-        </div>
+      <div class="flex items-center gap-2">
+        <span
+          id="admin-status-pill"
+          class="hidden px-2.5 py-1 bg-surface text-ink text-[10px] font-semibold uppercase tracking-wider"
+        >
+          Admin
+        </span>
+        <button
+          type="button"
+          id="btn-book-session"
+          class="px-3.5 py-1.5 bg-ink text-white text-xs font-semibold hover:bg-forestLight transition-colors cursor-pointer"
+        >
+          Book a session
+        </button>
+        <button
+          type="button"
+          id="btn-mobile-menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer-panel"
+          aria-label="Open navigation menu"
+          class="md:hidden w-8 h-8 border border-hairline bg-white text-ink flex items-center justify-center cursor-pointer text-xs hover:bg-surface transition-colors"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <div class="content-grid">
-            
-            <!-- SIDEBAR (Sticky on Desktop) -->
-            <aside class="sidebar">
-                <div class="sidebar-inner">
-                    <div class="logo">IMHANZE SOLOMON</div>
-                    
-                    <div class="mini-profile">
-                        <img src="images/portrait2.png" alt="Profile Thumbnail">
-                        <div class="mini-profile-text">
-                            <strong>Imhanze Solomon</strong>
-                            <span>Microbiologist & Educator</span>
-                        </div>
-                    </div>
+  <!-- Mobile Left Slide-In Drawer & Dark Opacity Backdrop -->
+  <div
+    id="mobile-drawer-backdrop"
+    class="mobile-drawer-backdrop no-print fixed inset-0 z-40 bg-ink/70 backdrop-blur-[2px] md:hidden"
+    aria-hidden="true"
+  ></div>
 
-                    <a href="https://api.whatsapp.com/send/?phone=%2B2348100980760&text=Hello%2C+this+is+_____+from+_____+...+Feel+free+to+describe+your+problem,+we+are+ready+to+help.&type=phone_number&app_absent=0" target="_blank" class="contact-link">Contact me ↗</a>
-                </div>
-            </aside>
+  <aside
+    id="mobile-drawer-panel"
+    aria-label="Mobile Navigation"
+    class="mobile-drawer-panel no-print fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[82vw] bg-white border-r border-hairline shadow-2xl flex flex-col justify-between p-6 md:hidden"
+  >
+    <div class="space-y-8">
+      <div class="flex items-center justify-between border-b border-hairline pb-4">
+        <a href="#/" class="text-sm font-bold tracking-tight text-ink">
+          Imhanze®
+        </a>
+        <button
+          type="button"
+          id="btn-close-mobile-menu"
+          aria-label="Close navigation menu"
+          class="w-8 h-8 border border-hairline bg-surface text-ink flex items-center justify-center cursor-pointer text-xs hover:bg-ink hover:text-white transition-colors"
+        >
+          ✕
+        </button>
+      </div>
 
-            <!-- MAIN CONTENT AREA -->
-            <main class="main-area">
-                
-                <!-- ABOUT SECTION -->
-                <section id="about" class="grid-section">
-                    <h1>About me</h1>
-                    <p class="lead-text">
-                        Hey, I'm Imhanze Solomon, a microbiologist and educator. I focus on clinical research, physical and online education, but I enjoy exploring all kinds of scientific stories.
-                    </p>
-                    
-                    <div class="split-label">My goal is simple</div>
-                    <div class="split-text">
-                        I break down complex concepts into lessons that feel accessible. I want you to feel empowered and curious, whether it's during a Grandmaster Academy session, a professional tutoring engagement, or while decoding the unseen world of microbes together.
-                    </div>
-                    
-                    <div class="featured-image">
-                        <img src="images/portrait2.png" alt="Moody black and white featured shot">
-                    </div>
-
-                    <h2>My expertise and ventures</h2>
-                    <ul class="expertise-list">
-                        <li>
-                            <span class="list-num">01</span>
-                            <span class="list-name">Grandmaster Academy</span>
-                            <span class="list-category">Online School</span>
-                        </li>
-                        <li>
-                            <span class="list-num">02</span>
-                            <span class="list-name">Professional Tutoring</span>
-                            <span class="list-category">Education Services</span>
-                        </li>
-                        <li>
-                            <span class="list-num">03</span>
-                            <span class="list-name">Microbiology & Research</span>
-                            <span class="list-category">Scientific Domain</span>
-                        </li>
-                        <li>
-                            <span class="list-num">04</span>
-                            <span class="list-name">Curriculum Development</span>
-                            <span class="list-category">Leadership</span>
-                        </li>
-                        <li>
-                            <span class="list-num">05</span>
-                            <span class="list-name">Public Speaking</span>
-                            <span class="list-category">Communication</span>
-                        </li>
-                    </ul>
-                    
-                    <p class="footer-text">
-                        When I'm not in the lab or teaching, I'm usually reading non-fiction, finding hidden spots around the city, or getting inspired by nature and classical music. Let's connect and create something impactful together. I'd love to hear your story.
-                    </p>
-                </section>
-
-                <!-- PROJECTS & BUSINESSES -->
-                <section id="work" class="grid-section">
-                    <h2>Ventures & Impact</h2>
-                    <div class="bento-grid">
-                        <a href="https://grandmasteracademy-psi.vercel.app" target="_blank" class="bento-card">
-                            <div class="bento-meta">Founder & President</div>
-                            <h3>Grand Master Citadel Academy</h3>
-                            <p>An innovative online school bridging educational gaps and reaching students worldwide. Fostering the next generation of global thinkers through structured, digital-first curriculums.</p>
-                        </a>
-
-                        <a href="https://web.facebook.com/profile.php?id=61568891769989" target="_blank" class="bento-card">
-                            <div class="bento-meta">Premium Tutoring</div>
-                            <h3>Professional Tutoring Services</h3>
-                            <p>Delivering high-tier educational support in partnership with Ola Tutors and Spring Board. Specializing in bespoke academic advancement for international students across diverse time zones.</p>
-                        </a>
-                    </div>
-                </section>
-
-                <!-- INVITATION FLYERS & PUBLIC SPEAKING -->
-                <section id="speaking" class="grid-section"> 
-                    <h2>Speaking Engagements</h2>
-                    <div class="masonry-grid">
-                        <div class="masonry-item aspect-tall">
-                            <img src="images/flyer1.png" alt="Speaking at Science Summit">
-                        </div>
-                        <div class="masonry-item aspect-square">
-                            <img src="images/public_speaking1.png" alt="Church Invitation Flyer">
-                        </div>
-                        <div class="masonry-item aspect-wide">
-                            <img src="images/flyer2.png" alt="Microbiology Seminar">
-                        </div>
-                        <div class="masonry-item aspect-square">
-                            <img src="images/public_speaking2.png" alt="Youth Outreach Program">
-                        </div>
-                        <div class="masonry-item aspect-tall">
-                            <img src="images/GMAImage.jpg" alt="Academic Conference">
-                        </div>
-                        <div class="masonry-item aspect-tall">
-                            <img src="images/GMATutors.png" alt="Academic Conference">
-                        </div>
-                    </div>
-                </section>
-
-                <!-- SKILLS & HOBBIES -->
-                <section id="expertise" class="grid-section">
-                    <h2>Expertise & Life</h2>
-                    <div class="skills-container">
-                        <div class="skill-category">
-                            <h3>Scientific Domain</h3>
-                            <div class="tag-list">
-                                <span class="tag">Microbiology</span>
-                                <span class="tag">Clinical Research</span>
-                                <span class="tag">Pathogen Analysis</span>
-                                <span class="tag">Laboratory Diagnostics</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-category">
-                            <h3>Leadership & Teaching</h3>
-                            <div class="tag-list">
-                                <span class="tag">Curriculum Development</span>
-                                <span class="tag">Public Speaking</span>
-                                <span class="tag">E-Learning Strategy</span>
-                                <span class="tag">Mentorship</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-category">
-                            <h3>Outside the Lab</h3>
-                            <div class="tag-list">
-                                <span class="tag">Reading Non-Fiction</span>
-                                <span class="tag">Classical Music</span>
-                                <span class="tag">Travel & Photography</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- LIFE IF NOT WORKING -->
-                <section id="lifestyle" class="grid-section">
-                    <div class="lifestyle-intro">
-                        <h2>Beyond the Microscope</h2>
-                        <p>When not decoding the unseen world of microbes or mentoring the next generation, life is about experiencing the broader canvas of art, culture, and nature.</p>
-                    </div>
-
-                    <div class="sticky-container">
-                        <div class="sticky-card">
-                            <img src="images/lifestyle1.png" alt="Nature and exploration">
-                        </div>
-                        <div class="sticky-card">
-                            <img src="images/lifestyle2.png" alt="Coffee and reading setup">
-                        </div>
-                        <div class="sticky-card">
-                            <img src="images/lifestyle3.png" alt="Travel and architecture">
-                        </div>
-                    </div>
-                </section>
-
-                <!-- TESTIMONIALS -->
-                <section id="testimonials" class="grid-section">
-                    <h2>Success Stories</h2>
-                    <div class="testimonials-grid">
-                        <div class="testimonial">
-                            <p>Mr. Solomon's ability to break down complex microbiological concepts into digestible, fascinating lessons completely changed my trajectory in science.</p>
-                            <span>— Sarah J., International Student</span>
-                        </div>
-                        <div class="testimonial">
-                            <p>The Grandmaster Academy curriculum is incredibly rigorous yet accessible. Solomon is a natural educator with a gift for maintaining engagement remotely.</p>
-                            <span>— David M., Parent (Spring Board)</span>
-                        </div>
-                        <div class="testimonial">
-                            <p>His seminar on microorganisms at our youth convention was eye-opening. He merges deep scientific knowledge with practical, everyday understanding.</p>
-                            <span>— Chibuike, Youth Leader</span>
-                        </div>
-                    </div>
-                </section>
-
-                <iframe src="https://www.facebook.com/plugins/video.php?height=335&href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1400619255157486%2F&show_text=false&width=560&t=0" width="600" height="335" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>
-                
-                <!-- CONTACT PAGE -->
-                <section id="contact" class="grid-section contact">
-                    <h2>Let's Talk.</h2>
-                    <div class="contact-links">
-                        <a href="mailto:grandmastersacademy55@gmail.com">hello@imhanzesolomon.com</a>
-                        <a href="tel:+2348100980760">+(234) 810 0980 760</a>
-                        <a href="https://www.linkedin.com/in/imhanze-solomon-52b40618b/" target="_blank" rel="noopener">LinkedIn</a>
-                        <a href="https://www.instagram.com/grandmaster_academy01/" target="_blank" rel="noopener">Instagram</a>
-                        <a href="https://web.facebook.com/profile.php?id=61568891769989" target="_blank" rel="noopener">facebook</a>
-                        <a href="https://api.whatsapp.com/send/?phone=%2B2348100980760&text=Hello%2C+this+is+_____+from+_____+...+Feel+free+to+describe+your+problem,+we+are+ready+to+help.&type=phone_number&app_absent=0" target="_blank">WhatsApp</a>
-                    </div>
-                    
-                    <div class="footer-bottom">
-                        &copy; 2026 Imhanze Solomon. All rights reserved.
-                    </div>
-                </section>
-
-            </main>
-        </div>
+      <nav class="flex flex-col space-y-1 text-base font-semibold">
+        <a href="#/" data-nav="home" class="py-2.5 px-2 text-slateWarm hover:text-ink hover:bg-surface transition-colors">Home</a>
+        <a href="#/about" data-nav="about" class="py-2.5 px-2 text-slateWarm hover:text-ink hover:bg-surface transition-colors">About</a>
+        <a href="#/blog" data-nav="blog" class="py-2.5 px-2 text-slateWarm hover:text-ink hover:bg-surface transition-colors">Blog</a>
+        <a href="#/resume" data-nav="resume" class="py-2.5 px-2 text-slateWarm hover:text-ink hover:bg-surface transition-colors">Resume</a>
+      </nav>
     </div>
 
-    <!-- Toggle Button  -->
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
-        🌙
-    </button>
+    <div class="space-y-4 pt-6 border-t border-hairline">
+      <p class="text-[11px] text-slateWarm leading-relaxed">
+        Grandmaster Academy — Lagos Physical Studio &amp; Live Hybrid Cohorts.
+      </p>
+      <button
+        type="button"
+        data-trigger-booking="true"
+        class="w-full py-2.5 px-4 bg-ink text-white text-xs font-semibold hover:bg-forestLight transition-colors cursor-pointer"
+      >
+        Book a session →
+      </button>
+    </div>
+  </aside>
 
-    <script>
-        const themeToggle = document.getElementById('theme-toggle');
-        const body = document.body;
+  <!-- Main Routed View Container -->
+  <main id="app-root" class="relative z-10 flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10"></main>
 
-        // 1. Check for saved user preference in localStorage on page load
-        const currentTheme = localStorage.getItem('theme');
-        
-        // 2. If a preference exists, apply it immediately
-        if (currentTheme === 'dark') {
-            body.classList.add('dark-theme');
-            themeToggle.innerHTML = '☀️';
+  <!-- Miller Smith Style Footer with Direct Email CTA, Sitemap, Social Icons & Oversized Name -->
+  <footer class="no-print relative z-10 border-t border-hairline bg-surface mt-20 pt-14 overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-snug max-w-xs">
+            Have an exam goal or <span class="font-script text-2xl sm:text-3xl font-normal">cohort inquiry</span> in mind
+          </h2>
+          <button
+            type="button"
+            data-trigger-booking="true"
+            class="px-4 py-2 bg-ink text-white text-xs font-semibold hover:bg-forestLight transition-colors cursor-pointer"
+          >
+            Book a session →
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 space-y-8">
+          <a
+            href="mailto:nemejohn62@gmail.com"
+            class="inline-flex items-center gap-2 text-xl sm:text-3xl font-bold tracking-tight text-ink hover:opacity-75 transition-opacity break-all"
+          >
+            <span>nemejohn62@gmail.com</span>
+            <span>↗</span>
+          </a>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs text-slateWarm">
+            <div class="space-y-2">
+              <p class="font-semibold text-ink">Navigation</p>
+              <a href="#/" class="block hover:text-ink">Home</a>
+              <a href="#/about" class="block hover:text-ink">About</a>
+              <a href="#/blog" class="block hover:text-ink">Blog</a>
+              <a href="#/resume" class="block hover:text-ink">Resume</a>
+            </div>
+            <div class="space-y-2">
+              <p class="font-semibold text-ink">Academy</p>
+              <p>Lagos Physical Studio</p>
+              <p>Live Hybrid Stream</p>
+              <p>Microbiology Clinics</p>
+            </div>
+            <div class="space-y-2">
+              <p class="font-semibold text-ink">Credentials</p>
+              <p>B.Sc. Microbiology</p>
+              <p>96% Pass Benchmark</p>
+              <p>1,200+ Mentored</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Reach Icons + Discreet Admin CMS Lock -->
+      <div class="pt-6 border-t border-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 border border-hairline bg-white text-ink hover:bg-ink hover:text-white transition-colors flex items-center justify-center">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+          </a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-8 h-8 border border-hairline bg-white text-ink hover:bg-ink hover:text-white transition-colors flex items-center justify-center">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20" /></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 border border-hairline bg-white text-ink hover:bg-ink hover:text-white transition-colors flex items-center justify-center">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4" /><circle cx="12" cy="12" r="4" /></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-8 h-8 border border-hairline bg-white text-ink hover:bg-ink hover:text-white transition-colors flex items-center justify-center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5.5" width="19" height="13" rx="3" /><polygon points="10,9.5 15.5,12 10,14.5" fill="currentColor" stroke="none" /></svg>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs text-slateWarm">
+          <span>© <span id="footer-year"></span> Imhanze Solomon</span>
+          <button
+            type="button"
+            id="btn-admin-lock"
+            title="Admin CMS Mode (#/admin)"
+            aria-label="Open Admin CMS Mode"
+            class="p-1.5 border border-hairline bg-white text-slateWarm hover:text-ink transition-colors cursor-pointer"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Massive Edge-to-Edge Footer Wordmark -->
+      <div class="pt-2 pb-4 select-none overflow-hidden">
+        <p class="miller-wordmark text-[11.2vw] sm:text-[10.8vw] lg:text-[134px] text-ink whitespace-nowrap">
+          Imhanze Solomon
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-Top Floating Button (Appears After Scroll on All Pages) -->
+  <button
+    type="button"
+    id="btn-back-to-top"
+    aria-label="Scroll back to top"
+    title="Back to top"
+    class="no-print fixed bottom-5 left-5 z-40 w-10 h-10 rounded-full bg-ink text-white border border-white/15 shadow-lg hover:bg-forestLight flex items-center justify-center cursor-pointer"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Modal / Drawer Root -->
+  <div id="modal-root" class="no-print"></div>
+
+  <!-- Non-blocking Toast Notification Container -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+         1. STORAGE KEYS & SEED CONTENT
+         ========================================================================= */
+      const STORAGE_KEYS = {
+        POSTS: 'gma_solomon_posts_v1',
+        AUTH: 'gma_solomon_admin_auth_v1',
+        GH_CONFIG: 'gma_solomon_gh_config_v1',
+      };
+
+      const ADMIN_PASSCODE = '20SOLOMONIMHANZE26..';
+
+      const DEFAULT_GH_CONFIG = {
+        owner: 'imhanzesolomon',
+        repo: 'solomon-portfolio',
+        branch: 'main',
+        token: '',
+      };
+
+      const INITIAL_POSTS = [
+        {
+          id: 'post-gram-staining-memory',
+          slug: 'how-to-never-forget-gram-staining',
+          title: 'How to Never Forget Gram Staining Under Exam Pressure',
+          category: 'Microbiology',
+          date: '2026-11-28',
+          readTime: '5 min read',
+          coverTheme: 'forest',
+          coverImage: '',
+          excerpt:
+            'A structural cell-wall model that turns Crystal Violet, Iodine, Alcohol, and Safranin from rote memorization into instant visual logic.',
+          body: [
+            'Most students miss Gram staining questions because they memorize four reagent names without picturing the peptidoglycan mesh underneath the microscope.',
+            '### Think in Architecture, Not Flashcards',
+            'Gram-positive bacteria carry a thick, cross-linked peptidoglycan wall (20–80 nm). When Crystal Violet and Gram’s iodine form large dye-iodine complexes, the alcohol wash dehydrates that thick mesh and locks the purple complex inside.',
+            '- Crystal Violet stains every cell purple initially.',
+            '- Iodine acts as the mordant, binding dye molecules into insoluble complexes.',
+            '- Alcohol decolorizer shrinks Gram-positive pores while dissolving the thin Gram-negative outer lipid membrane.',
+            '- Safranin counterstains only the decolorized Gram-negative rods and cocci pink-red.',
+            '### Exam-Room Recall Cue',
+            'Whenever a paper asks what happens if you skip iodine, trace the physical consequence: without the mordant, Crystal Violet rinses straight out of both cell types during decolorization, leaving everything stained pink by Safranin.',
+          ].join('\n\n'),
+        },
+        {
+          id: 'post-hybrid-mastery-loop',
+          slug: 'inside-the-grandmaster-hybrid-study-loop',
+          title: 'Inside the Grandmaster Academy Hybrid Study Loop',
+          category: 'Academy Updates',
+          date: '2026-11-12',
+          readTime: '4 min read',
+          coverTheme: 'periwinkle',
+          coverImage: '',
+          excerpt:
+            'How combining live physical tutorial drills in Lagos with asynchronous digital diagnostics raised cohort mock scores across three terms.',
+          body: [
+            'Purely online classes often lose accountability by week four, while purely physical classrooms move too quickly for quiet learners who need a second pass at dense mechanisms.',
+            '### Three Weekly Checkpoints',
+            'At Grandmaster Academy, every topic in Biology, Chemistry, and General Sciences runs through a tight weekly cadence designed around retrieval rather than passive note-taking.',
+            '- Concept Primer (Online): 20-minute annotated diagram breakdown released 48 hours before class.',
+            '- Live Seminar (Physical Center & Hybrid Stream): Guided problem-solving, specimen sketching, and oral cold-calls.',
+            '- Timed Diagnostic (Sunday Portal): 15 exam-style questions mapped to individual weak sub-topics.',
+            '### Why Diagnostics Matter',
+            'When a student sees that 70% of their lost marks come from experimental controls rather than definitions, revision time immediately becomes calm and targeted.',
+          ].join('\n\n'),
+        },
+        {
+          id: 'post-active-recall-science',
+          slug: 'blank-page-protocol-for-dense-syllabi',
+          title: 'The Blank-Page Protocol for Dense Science Syllabi',
+          category: 'Study Hacks',
+          date: '2026-10-24',
+          readTime: '6 min read',
+          coverTheme: 'obsidian',
+          coverImage: '',
+          excerpt:
+            'Replace three hours of highlighting textbooks with a 25-minute closed-book diagram reconstruction cycle that exposes hidden gaps early.',
+          body: [
+            'Highlighting creates the illusion of fluency because your eyes recognize sentences written by someone else. Exam halls reward reconstruction from zero.',
+            '### Running a 25-Minute Cycle',
+            'Pick one tightly scoped mechanism—such as bacterial conjugation, enzyme inhibition kinetics, or the lac operon—and close every tab and notebook.',
+            '- Minutes 0–8: Sketch the pathway from memory on a blank sheet, marking uncertain arrows with a question mark.',
+            '- Minutes 8–14: Open your textbook in a contrasting pen color and patch only the missing links.',
+            '- Minutes 14–25: Write two short-answer exam explanations using your corrected diagram.',
+            '### Compounding Before Finals',
+            'Keep every patched sheet inside a single folder. Two weeks before exams, your red-ink corrections form a personalized map of the exact concepts that once tripped you up.',
+          ].join('\n\n'),
+        },
+        {
+          id: 'post-waec-utme-practicals',
+          slug: 'scoring-full-marks-on-biology-practical-papers',
+          title: 'Scoring Full Marks on Biology & Microbiology Practicals',
+          category: 'Exam Prep',
+          date: '2026-10-03',
+          readTime: '5 min read',
+          coverTheme: 'sage',
+          coverImage: '',
+          excerpt:
+            'Proportion, single continuous strokes, horizontal label lines, and magnification math—the exact rubric habits examiners reward.',
+          body: [
+            'Practical papers are the fastest place to lift an overall grade because the grading rubric is remarkably mechanical and fair.',
+            '### Drawing Discipline That Earns Method Marks',
+            'Examiners are not grading artistic shading; they are checking scientific accuracy and clean presentation.',
+            '- Use a sharp HB pencil with single continuous outlines—never sketchy feathered strokes.',
+            '- Keep label lines strictly horizontal, parallel, and free of arrowheads.',
+            '- State magnification accurately using Drawing Size divided by Actual Specimen Size.',
+            '- Write observable features directly tied to the specimen in front of you, not memorized textbook paragraphs.',
+          ].join('\n\n'),
+        },
+      ];
+
+      const COMPETENCIES = [
+        {
+          num: '01',
+          title: 'Medical & General Microbiology',
+          category: 'Microbiology',
+          detail: 'Bacteriology, staining diagnostics, culture media, sterilization & microbial genetics',
+        },
+        {
+          num: '02',
+          title: 'Cellular Biochemistry & Immunology',
+          category: 'Microbiology',
+          detail: 'Enzyme kinetics, metabolic pathways, host defense mechanisms & antigen assays',
+        },
+        {
+          num: '03',
+          title: 'Visual Concept Decomposition',
+          category: 'Pedagogy',
+          detail: 'Translating multi-step biological mechanisms into clean, exam-ready mental models',
+        },
+        {
+          num: '04',
+          title: 'Diagnostic Assessment Engineering',
+          category: 'Pedagogy',
+          detail: 'Item analysis, spaced retrieval quizzes & practical rubric calibration',
+        },
+        {
+          num: '05',
+          title: 'Hybrid Tutorial Operations',
+          category: 'Leadership',
+          detail: 'Coordinating physical classroom cohorts alongside live online learners in Lagos',
+        },
+        {
+          num: '06',
+          title: 'Curriculum & Tutor Mentorship',
+          category: 'Leadership',
+          detail: 'Standardizing lesson quality, pacing calendars & student accountability check-ins',
+        },
+        {
+          num: '07',
+          title: 'Laboratory Safety & Microscopy',
+          category: 'Microbiology',
+          detail: 'Bright-field microscopy, aseptic transfer, serial dilution & biosafety habits',
+        },
+      ];
+
+      /* =========================================================================
+         2. STATE MANAGEMENT
+         ========================================================================= */
+      const state = {
+        route: 'home',
+        openFaq: 0,
+        aboutFilter: 'All',
+        blogSearch: '',
+        blogCategory: 'All',
+        posts: loadPosts(),
+        isAdmin: loadAdminAuth(),
+        ghConfig: loadGhConfig(),
+      };
+
+      const HOME_FAQS = [
+        {
+          q: 'How does the hybrid format at Grandmaster Academy work each week?',
+          a: 'Every weekly unit opens with a concise online diagram primer, followed by a synchronized session taught simultaneously at our Lagos physical center and live stream, and closes with a timed Sunday diagnostic quiz.',
+        },
+        {
+          q: 'Can students join solely online if they live outside Lagos?',
+          a: 'Yes. Remote learners receive full live seminar access, annotated board exports, recorded revision clips, and the exact same topic-by-topic feedback sheet as in-person students.',
+        },
+        {
+          q: 'Which exam tracks and university courses do you cover?',
+          a: 'Tracks span WAEC, NECO, UTME, A-Level Biology & Chemistry, and introductory undergraduate courses in General Microbiology, Cell Biology, Microbial Genetics, and Biochemistry.',
+        },
+        {
+          q: 'How are practical specimens and lab questions taught online?',
+          a: 'We pair annotated bright-field micrographs with step-by-step drawing rubric checklists covering proportion, horizontal labeling lines, magnification math, and observable feature phrasing.',
+        },
+      ];
+
+      function loadPosts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.POSTS);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (err) {
+          console.warn('Could not load saved posts:', err);
+        }
+        return INITIAL_POSTS.slice();
+      }
+
+      function savePosts() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(state.posts));
+        } catch (err) {
+          console.warn('Could not save posts:', err);
+        }
+      }
+
+      function updateAdminBadge() {
+        const pill = document.getElementById('admin-status-pill');
+        if (pill) {
+          pill.classList.toggle('hidden', !state.isAdmin);
+        }
+      }
+
+      function resolveRouteFromHash() {
+        const clean = String(window.location.hash || '')
+          .replace(/^#\/?/, '')
+          .split('?')[0]
+          .toLowerCase();
+        if (clean === 'admin') {
+          setTimeout(openAdminModal, 20);
+          return 'blog';
+        }
+        if (clean === 'about' || clean === 'blog' || clean === 'resume') {
+          return clean;
+        }
+        return 'home';
+      }
+
+      function updateActiveNav() {
+        document.querySelectorAll('[data-nav]').forEach((link) => {
+          const isMatch = link.getAttribute('data-nav') === state.route;
+          link.classList.toggle('text-ink', isMatch);
+          link.classList.toggle('font-semibold', isMatch);
+          link.classList.toggle('text-slateWarm', !isMatch);
+        });
+      }
+
+      function closeMobileDrawer() {
+        const backdrop = document.getElementById('mobile-drawer-backdrop');
+        const panel = document.getElementById('mobile-drawer-panel');
+        const mobileBtn = document.getElementById('btn-mobile-menu');
+        if (backdrop) backdrop.classList.remove('is-open');
+        if (panel) panel.classList.remove('is-open');
+        if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      function openMobileDrawer() {
+        const backdrop = document.getElementById('mobile-drawer-backdrop');
+        const panel = document.getElementById('mobile-drawer-panel');
+        const mobileBtn = document.getElementById('btn-mobile-menu');
+        if (backdrop) backdrop.classList.add('is-open');
+        if (panel) panel.classList.add('is-open');
+        if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function scrollToTopImmediate() {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+
+      function navigate(route) {
+        state.route = route;
+        closeMobileDrawer();
+        const targetHash = route === 'home' ? '#/' : `#/${route}`;
+        if (window.location.hash !== targetHash) {
+          window.location.hash = targetHash;
         } else {
-            themeToggle.innerHTML = '🌙';
+          renderCurrentRoute();
+        }
+        scrollToTopImmediate();
+      }
+
+      function loadAdminAuth() {
+        try {
+          return localStorage.getItem(STORAGE_KEYS.AUTH) === 'true';
+        } catch {
+          return false;
+        }
+      }
+
+      function setAdminAuth(flag) {
+        state.isAdmin = Boolean(flag);
+        try {
+          if (state.isAdmin) {
+            localStorage.setItem(STORAGE_KEYS.AUTH, 'true');
+          } else {
+            localStorage.removeItem(STORAGE_KEYS.AUTH);
+          }
+        } catch (err) {
+          console.warn('Auth persistence failed:', err);
+        }
+        updateAdminBadge();
+      }
+
+      function loadGhConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.GH_CONFIG);
+          if (raw) {
+            return Object.assign({}, DEFAULT_GH_CONFIG, JSON.parse(raw));
+          }
+        } catch (err) {
+          console.warn('Could not read GitHub config:', err);
+        }
+        return Object.assign({}, DEFAULT_GH_CONFIG);
+      }
+
+      function saveGhConfig(cfg) {
+        state.ghConfig = Object.assign({}, DEFAULT_GH_CONFIG, cfg);
+        try {
+          localStorage.setItem(STORAGE_KEYS.GH_CONFIG, JSON.stringify(state.ghConfig));
+        } catch (err) {
+          console.warn('Could not persist GitHub config:', err);
+        }
+      }
+
+      /* =========================================================================
+         3. UTILITY HELPERS & INLINE SVG ARTWORK
+         ========================================================================= */
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function slugify(text) {
+        return String(text || 'post')
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'post-' + Date.now();
+      }
+
+      function estimateReadTime(text) {
+        const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
+        const mins = Math.max(1, Math.round(words / 180));
+        return `${mins} min read`;
+      }
+
+      function formatDate(dateStr) {
+        try {
+          const d = new Date(dateStr + 'T12:00:00');
+          if (isNaN(d.getTime())) return dateStr;
+          return d.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+          });
+        } catch {
+          return dateStr;
+        }
+      }
+
+      function renderMarkdownBody(body) {
+        const blocks = String(body || '')
+          .split(/\n{2,}/)
+          .map((b) => b.trim())
+          .filter(Boolean);
+
+        return blocks
+          .map((block) => {
+            if (block.startsWith('### ')) {
+              return `<h3>${escapeHtml(block.slice(4))}</h3>`;
+            }
+            if (block.startsWith('## ')) {
+              return `<h3>${escapeHtml(block.slice(3))}</h3>`;
+            }
+            const lines = block.split('\n').map((l) => l.trim());
+            if (lines.every((l) => l.startsWith('- ') || l.startsWith('* '))) {
+              const items = lines
+                .map((l) => `<li>${escapeHtml(l.slice(2))}</li>`)
+                .join('');
+              return `<ul>${items}</ul>`;
+            }
+            return `<p>${escapeHtml(block).replace(/\n/g, '<br />')}</p>`;
+          })
+          .join('');
+      }
+
+      function showToast(message, tone) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        const palette =
+          tone === 'error'
+            ? 'bg-red-950 text-white border-red-800'
+            : tone === 'info'
+            ? 'bg-periwinkle text-periwinkleInk border-periwinkleInk/20'
+            : 'bg-ink text-white border-white/10';
+        el.className = `px-4 py-3 rounded-2xl border shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 ${palette}`;
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current shrink-0"></span><span>${escapeHtml(message)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(6px)';
+          setTimeout(() => el.remove(), 280);
+        }, 3400);
+      }
+
+      /* Centered Portrait image using Mr Solomon's photo (images/portrait1.png) */
+      function renderPortraitSvg(compact) {
+        const imgClass = compact
+          ? 'w-full h-full object-cover object-top block'
+          : 'h-full w-auto max-w-full mx-auto object-cover object-top block';
+        return `
+          <div class="relative w-full h-full overflow-hidden bg-[#CC834E] flex items-center justify-center">
+            <img
+              src="images/portrait1.png"
+              alt="Imhanze Solomon — Microbiology Graduate and Founder of Grandmaster Academy"
+              class="${imgClass} transition-transform duration-500"
+              onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg viewBox="0 0 360 400" class="hidden w-full h-full object-cover" role="img" aria-label="Portrait fallback for Imhanze Solomon">
+              <defs>
+                <linearGradient id="portraitBgFallback" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#CC834E" />
+                  <stop offset="100%" stop-color="#9A5B2E" />
+                </linearGradient>
+              </defs>
+              <rect width="360" height="400" fill="url(#portraitBgFallback)" />
+              <ellipse cx="180" cy="176" rx="58" ry="70" fill="#7D492A" />
+              <path d="M58 400 C66 312, 114 278, 180 278 C246 278, 294 312, 302 400 Z" fill="#1F2226" />
+            </svg>
+          </div>
+        `;
+      }
+
+      /* Cellular/Microbiology Cover Artwork for Blog Posts */
+      function renderCoverVisual(theme, coverImage, title) {
+        if (coverImage) {
+          return `<img src="${escapeHtml(coverImage)}" alt="${escapeHtml(title)}" class="w-full h-full object-cover block" />`;
+        }
+        const palettes = {
+          forest: ['#1B4332', '#0D241B', '#DCE6FF'],
+          periwinkle: ['#1D2B4F', '#3652A4', '#DCE6FF'],
+          slate: ['#262B28', '#141615', '#B7E4C7'],
+          sage: ['#2D6A4F', '#1B4332', '#E9F5EE'],
+          obsidian: ['#141615', '#1F2421', '#DCE6FF'],
+        };
+        const [c1, c2, accent] = palettes[theme] || palettes.forest;
+        return `
+          <svg viewBox="0 0 640 420" class="w-full h-full object-cover block" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="cov-${escapeHtml(theme)}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c1}" />
+                <stop offset="100%" stop-color="${c2}" />
+              </linearGradient>
+            </defs>
+            <rect width="640" height="420" fill="url(#cov-${escapeHtml(theme)})" />
+            <circle cx="470" cy="145" r="110" fill="none" stroke="${accent}" stroke-opacity="0.22" stroke-width="1.5" />
+            <circle cx="470" cy="145" r="68" fill="none" stroke="${accent}" stroke-opacity="0.28" stroke-dasharray="5 6" stroke-width="1.5" />
+            <circle cx="170" cy="295" r="85" fill="${accent}" fill-opacity="0.08" />
+            <circle cx="445" cy="126" r="10" fill="${accent}" fill-opacity="0.32" />
+            <circle cx="498" cy="168" r="6" fill="${accent}" fill-opacity="0.4" />
+          </svg>
+        `;
+      }
+
+      /* =========================================================================
+         4. PAGE RENDERERS (HOME, ABOUT, BLOG, RESUME)
+         ========================================================================= */
+      function renderHomePage() {
+        const recentPosts = state.posts.slice(0, 3);
+
+        const impactTracks = [
+          {
+            label: 'WAEC Science',
+            icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>`,
+          },
+          {
+            label: 'UTME Prep',
+            icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+          },
+          {
+            label: 'A-Level Bio',
+            icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg>`,
+          },
+          {
+            label: '100L MCB',
+            icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="10" cy="10" r="1.5"/><circle cx="14.5" cy="13" r="1.2"/><circle cx="11" cy="15" r="1"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`,
+          },
+          {
+            label: '200L Genetics',
+            icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12a15.3 15.3 0 0 1 10-4 15.3 15.3 0 0 1 10 4 15.3 15.3 0 0 1-10 4 15.3 15.3 0 0 1-10-4z"/></svg>`,
+          },
+          {
+            label: 'Lab Practicals',
+            icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9h4"/><path d="M10 3v6L4.5 19.2A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-1.8L14 9V3"/></svg>`,
+          },
+        ];
+
+        return `
+          <div class="page-reveal space-y-20 sm:space-y-24">
+            <!-- Hero Section with Centered Portrait Image -->
+            <section class="pt-2 sm:pt-4 space-y-6 sm:space-y-8">
+              <h1 class="miller-wordmark text-[11.2vw] sm:text-[10.8vw] lg:text-[134px] text-ink whitespace-nowrap">
+                Imhanze Solomon
+              </h1>
+
+              <div class="reveal-on-scroll flex items-center justify-between gap-4 border-t border-hairline pt-3 text-[11px] font-medium text-slateWarm">
+                <span>Microbiology Graduate<br />&amp; Science Educator</span>
+                <span class="hidden sm:inline text-center">Based in Lagos,<br />Nigeria</span>
+                <span class="text-right">Grandmaster<br />Academy</span>
+              </div>
+
+              <div class="reveal-on-scroll max-w-2xl mx-auto text-center py-2 sm:py-4">
+                <p class="text-lg sm:text-2xl font-semibold tracking-tight text-ink leading-snug">
+                  [A Microbiology graduate and founder of Grandmaster Academy, turning complex science into <span class="font-script text-2xl sm:text-3xl font-normal">clear, exam-ready mastery</span>]
+                </p>
+              </div>
+
+              <!-- Centered Hero Image Container -->
+              <div class="reveal-on-scroll w-full aspect-[16/10] sm:aspect-[16/9] max-h-[520px] bg-[#CC834E] overflow-hidden flex items-center justify-center">
+                <img
+                  src="images/portrait1.png"
+                  alt="Imhanze Solomon — Microbiology Graduate and Founder of Grandmaster Academy"
+                  class="h-full w-auto max-w-full mx-auto object-cover object-top block"
+                />
+              </div>
+            </section>
+
+            <!-- Best Services with fully visible gradient numbers -->
+            <section class="space-y-8">
+              <div class="reveal-on-scroll text-center max-w-lg mx-auto space-y-2">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+                  Best <span class="font-script text-4xl sm:text-5xl font-normal">Services</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slateWarm">
+                  Structured teaching tracks designed for WAEC, UTME, A-Level, and undergraduate science students.
+                </p>
+              </div>
+
+              <div class="border-t border-hairline divide-y divide-hairline">
+                ${COMPETENCIES.slice(0, 4)
+                  .map(
+                    (srv) => `
+                  <div class="reveal-on-scroll py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                    <div class="md:col-span-2">
+                      <span class="service-number-clip">${escapeHtml(srv.num)}</span>
+                    </div>
+                    <div class="md:col-span-7 space-y-1">
+                      <h3 class="text-base sm:text-lg font-semibold text-ink">${escapeHtml(srv.title)}</h3>
+                      <p class="text-xs sm:text-sm text-slateWarm max-w-lg">${escapeHtml(srv.detail)}</p>
+                    </div>
+                    <div class="md:col-span-3 flex md:justify-end">
+                      <span class="px-3 py-1 bg-surface text-xs font-medium text-ink">${escapeHtml(srv.category)}</span>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </section>
+
+            <!-- Auto-Counting Reach & Institutional Trust Split with Icons -->
+            <section id="impact-strip" class="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-4">
+              <div class="lg:col-span-5 space-y-2">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink leading-tight">
+                  <span data-count-target="1200" data-count-suffix="+" data-count-comma="true">1,200+</span> Students <span class="font-script text-4xl sm:text-5xl font-normal">Mentored</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slateWarm max-w-sm leading-relaxed">
+                  Consistent outcomes across physical Lagos classes and live online hybrid cohorts since 2021.
+                </p>
+              </div>
+
+              <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 border border-hairline divide-x divide-y divide-hairline bg-white text-center text-xs font-semibold text-ink">
+                ${impactTracks
+                  .map(
+                    (track) => `
+                  <div class="p-6 flex flex-col items-center justify-center gap-2.5 hover:bg-surface/70 transition-colors">
+                    <span class="w-9 h-9 rounded-full bg-surface border border-hairline flex items-center justify-center text-ink">
+                      ${track.icon}
+                    </span>
+                    <span>${escapeHtml(track.label)}</span>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </section>
+
+            <!-- Student Reviews -->
+            <section class="space-y-8">
+              <div class="reveal-on-scroll text-center max-w-lg mx-auto space-y-2">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+                  Student <span class="font-script text-4xl sm:text-5xl font-normal">Reviews</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slateWarm">
+                  Direct feedback from students and parents across our hybrid tracks.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <blockquote class="reveal-on-scroll border border-hairline bg-white p-6 flex flex-col justify-between gap-5">
+                  <p class="text-sm text-ink leading-relaxed">
+                    “My Biology score moved from 58% in mock one to an A1 after switching to Solomon’s diagram reconstruction method.”
+                  </p>
+                  <footer class="text-xs">
+                    <p class="font-semibold text-ink">Damilola E.</p>
+                    <p class="text-slateWarm">WAEC Cohort · A1</p>
+                  </footer>
+                </blockquote>
+                <blockquote class="reveal-on-scroll border border-hairline bg-white p-6 flex flex-col justify-between gap-5">
+                  <p class="text-sm text-ink leading-relaxed">
+                    “The Sunday diagnostic summary showed us the exact sub-topics improving each week without guesswork.”
+                  </p>
+                  <footer class="text-xs">
+                    <p class="font-semibold text-ink">Mrs. Okafor</p>
+                    <p class="text-slateWarm">Parent · Hybrid Track</p>
+                  </footer>
+                </blockquote>
+                <blockquote class="reveal-on-scroll border border-hairline bg-white p-6 flex flex-col justify-between gap-5">
+                  <p class="text-sm text-ink leading-relaxed">
+                    “Microbial genetics finally clicked in one evening seminar. Everything is explained from physical structure upward.”
+                  </p>
+                  <footer class="text-xs">
+                    <p class="font-semibold text-ink">Ibrahim S.</p>
+                    <p class="text-slateWarm">200L Microbiology · 4.8 GPA</p>
+                  </footer>
+                </blockquote>
+              </div>
+            </section>
+
+            <!-- FAQ Accordion -->
+            <section class="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-4 space-y-2">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+                  Frequently <span class="font-script text-4xl sm:text-5xl font-normal">Asked</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slateWarm leading-relaxed">
+                  Key answers about joining Grandmaster Academy online or in person.
+                </p>
+              </div>
+              <div class="lg:col-span-8 border-t border-hairline divide-y divide-hairline">
+                ${HOME_FAQS.map((item, idx) => {
+                  const isOpen = state.openFaq === idx;
+                  return `
+                    <div class="faq-item py-4" data-open="${isOpen ? 'true' : 'false'}">
+                      <button
+                        type="button"
+                        data-faq-toggle="${idx}"
+                        class="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
+                        aria-expanded="${isOpen ? 'true' : 'false'}"
+                      >
+                        <span class="text-sm font-semibold text-ink">${escapeHtml(item.q)}</span>
+                        <span class="faq-plus w-6 h-6 flex items-center justify-center text-ink shrink-0">+</span>
+                      </button>
+                      <div class="faq-panel">
+                        <div>
+                          <p class="pt-2.5 pr-8 text-xs sm:text-sm text-slateWarm leading-relaxed">${escapeHtml(item.a)}</p>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+
+            <!-- Blog & Articles with Underlined "View all articles" Link Above Container -->
+            <section class="space-y-6">
+              <div class="reveal-on-scroll text-center max-w-lg mx-auto space-y-2">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+                  Blog &amp; <span class="font-script text-4xl sm:text-5xl font-normal">Articles</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slateWarm">
+                  Notes on microbiology mechanisms, active recall, and exam preparation.
+                </p>
+              </div>
+
+              <div class="reveal-on-scroll flex items-center justify-between border-b border-hairline pb-3">
+                <span class="text-[11px] font-medium uppercase tracking-wider text-slateWarm">Latest Publications</span>
+                <a
+                  href="#/blog"
+                  class="text-xs sm:text-sm font-semibold text-ink underline underline-offset-4 decoration-ink hover:opacity-70 transition-opacity"
+                >
+                  View all articles →
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                ${recentPosts
+                  .map(
+                    (post) => `
+                  <article
+                    data-open-post="${escapeHtml(post.id)}"
+                    class="reveal-on-scroll group flex flex-col cursor-pointer space-y-3"
+                  >
+                    <div class="aspect-[16/10] overflow-hidden bg-surface">
+                      ${renderCoverVisual(post.coverTheme, post.coverImage, post.title)}
+                    </div>
+                    <div class="space-y-1">
+                      <p class="text-[11px] text-slateWarm">${formatDate(post.date)} · ${escapeHtml(post.category)}</p>
+                      <h3 class="text-base font-semibold leading-snug text-ink group-hover:underline">
+                        ${escapeHtml(post.title)}
+                      </h3>
+                      <p class="text-xs text-slateWarm line-clamp-2 leading-relaxed">
+                        ${escapeHtml(post.excerpt)}
+                      </p>
+                    </div>
+                  </article>
+                `
+                  )
+                  .join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderAboutPage() {
+        const categories = ['All', 'Microbiology', 'Pedagogy', 'Leadership'];
+        const filtered =
+          state.aboutFilter === 'All'
+            ? COMPETENCIES
+            : COMPETENCIES.filter((c) => c.category === state.aboutFilter);
+
+        return `
+          <div class="page-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <!-- Asymmetric Left Sidebar -->
+            <aside class="lg:col-span-3 space-y-6 lg:sticky lg:top-24 self-start">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl overflow-hidden border border-hairline shrink-0">
+                  ${renderPortraitSvg(true)}
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-ink">Imhanze Solomon</p>
+                  <p class="text-xs text-slateWarm">Microbiologist &amp; Educator</p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-trigger-booking="true"
+                class="inline-flex items-center justify-between w-full max-w-[180px] pb-1.5 border-b border-ink text-sm font-medium text-ink hover:text-forest hover:border-forest transition-colors cursor-pointer"
+              >
+                <span>Book a session</span>
+                <span>↗</span>
+              </button>
+
+              <div class="pt-4 border-t border-hairline space-y-2 text-xs text-slateWarm font-mono">
+                <p>LOCATION · Lagos, Nigeria</p>
+                <p>DEGREE · B.Sc. Microbiology</p>
+                <p>SCHOOL · Grandmaster Academy</p>
+              </div>
+            </aside>
+
+            <!-- Main Editorial Column -->
+            <div class="lg:col-span-9 space-y-14">
+              <section class="reveal-on-scroll space-y-5">
+                <h1 class="font-editorial text-5xl sm:text-6xl text-ink font-bold">
+                  About <span class="font-script font-normal">me</span>
+                </h1>
+                <p class="text-xl sm:text-2xl text-ink leading-snug font-normal max-w-2xl">
+                  I trained in Microbiology to study how microscopic systems sustain life—and founded Grandmaster Academy to make demanding science subjects calm, visual, and masterable.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-hairline">
+                  <p class="text-sm font-medium text-ink">My goal is simple</p>
+                  <p class="sm:col-span-2 text-sm sm:text-base text-slateWarm leading-relaxed">
+                    Too many capable students conclude they are “not science people” simply because a topic was taught as a wall of jargon. Whether we are tracing Gram-positive cell walls or preparing for high-stakes national and university exams, I break every mechanism down into cause, structure, and observable proof.
+                  </p>
+                </div>
+              </section>
+
+              <!-- Editorial Banner Artwork -->
+              <div class="reveal-on-scroll rounded-card overflow-hidden border border-hairline h-56 sm:h-64 relative">
+                ${renderCoverVisual('forest', '', 'Microbiology & Pedagogy')}
+                <div class="absolute inset-0 flex items-end p-6 bg-gradient-to-t from-ink/75 via-transparent to-transparent">
+                  <p class="font-mono text-xs text-white/90">
+                    B.SC. MICROBIOLOGY → FIRST-PRINCIPLES TEACHING ARCHITECTURE
+                  </p>
+                </div>
+              </div>
+
+              <!-- Grandmaster Academy Vision -->
+              <section class="reveal-on-scroll rounded-card border border-hairline bg-surface p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-forest">
+                      • GRANDMASTER ACADEMY VISION
+                    </p>
+                    <h2 class="font-editorial text-3xl text-ink mt-1 font-bold">
+                      One curriculum across physical desks and <span class="font-script font-normal text-4xl">live screens</span>
+                    </h2>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-periwinkle text-periwinkleInk font-mono text-[11px] font-medium">
+                    Hybrid Model
+                  </span>
+                </div>
+
+                <p class="text-sm sm:text-base text-slateWarm leading-relaxed">
+                  Grandmaster Academy pairs the warmth and discipline of an in-person tutorial center in Lagos with structured digital notes, live hybrid streams, and weekly diagnostic checks. Every student knows what they missed, why they missed it, and how to fix it before the next class.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                  <div class="p-4 rounded-xl bg-canvas border border-hairline">
+                    <p class="text-sm text-ink leading-relaxed font-script text-xl">
+                      “Microbiology practicals used to intimidate me. Two weeks of Solomon’s diagram drills turned them into my highest-scoring section.”
+                    </p>
+                    <p class="font-mono text-[11px] text-slateWarm mt-3">— Chidinma O., 200L Life Sciences</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-canvas border border-hairline">
+                    <p class="text-sm text-ink leading-relaxed font-script text-xl">
+                      “Joining the hybrid stream saved two hours of traffic daily while keeping the exact same accountability as sitting in the front row.”
+                    </p>
+                    <p class="font-mono text-[11px] text-slateWarm mt-3">— Tunde A., UTME Science Cohort</p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Core Competencies -->
+              <section class="reveal-on-scroll space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <h2 class="font-editorial text-3xl sm:text-4xl text-ink font-bold">
+                    Core <span class="font-script font-normal text-4xl sm:text-5xl">competencies</span>
+                  </h2>
+                  <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter competencies">
+                    ${categories
+                      .map((cat) => {
+                        const active = state.aboutFilter === cat;
+                        return `
+                          <button
+                            type="button"
+                            data-about-filter="${cat}"
+                            class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-ink text-white'
+                                : 'bg-surface border border-hairline text-slateWarm hover:text-ink'
+                            }"
+                          >
+                            ${cat}
+                          </button>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                </div>
+
+                <div class="border-t border-hairline divide-y divide-hairline">
+                  ${filtered
+                    .map(
+                      (item) => `
+                    <div class="py-4 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-surface/80 transition-colors">
+                      <div class="flex items-baseline gap-4">
+                        <span class="font-mono text-xs text-slateWarm shrink-0">${item.num}</span>
+                        <div>
+                          <p class="text-sm sm:text-[15px] font-medium text-ink">${escapeHtml(item.title)}</p>
+                          <p class="text-xs text-slateWarm mt-0.5">${escapeHtml(item.detail)}</p>
+                        </div>
+                      </div>
+                      <span class="self-start sm:self-center ml-8 sm:ml-0 px-2.5 py-0.5 rounded-full bg-surface border border-hairline font-mono text-[11px] text-slateWarm shrink-0">
+                        ${escapeHtml(item.category)}
+                      </span>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBlogPage() {
+        const categories = ['All', 'Microbiology', 'Study Hacks', 'Academy Updates', 'Exam Prep'];
+        const query = state.blogSearch.trim().toLowerCase();
+        const filtered = state.posts.filter((post) => {
+          const matchesCat = state.blogCategory === 'All' || post.category === state.blogCategory;
+          const matchesQuery =
+            !query ||
+            post.title.toLowerCase().includes(query) ||
+            post.excerpt.toLowerCase().includes(query) ||
+            post.body.toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+        return `
+          <div class="page-reveal space-y-10">
+            <!-- Header + Inline Admin Controls -->
+            <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-5 border-b border-hairline pb-8">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-forest mb-2">
+                  • EDITORIAL JOURNAL
+                </p>
+                <h1 class="font-editorial text-4xl sm:text-5xl text-ink font-bold">
+                  Blog &amp; <span class="font-script font-normal text-5xl sm:text-6xl">Study Notes</span>
+                </h1>
+                <p class="text-sm sm:text-base text-slateWarm mt-2 max-w-xl">
+                  Essays on microbiology mechanisms, active recall systems, exam rubrics, and updates from Grandmaster Academy.
+                </p>
+              </div>
+              ${
+                state.isAdmin
+                  ? `
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    id="btn-new-post"
+                    class="px-5 py-2.5 rounded-full bg-forest text-white text-sm font-medium hover:bg-ink transition-colors cursor-pointer"
+                  >
+                    + New Post
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-open-cms-settings"
+                    class="px-4 py-2.5 rounded-full border border-hairline bg-surface text-xs font-mono text-ink hover:border-ink transition-colors cursor-pointer"
+                  >
+                    GitHub / CMS
+                  </button>
+                </div>
+              `
+                  : ''
+              }
+            </div>
+
+            <!-- Search & Category Filter Bar -->
+            <div class="reveal-on-scroll flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-1.5">
+                ${categories
+                  .map((cat) => {
+                    const active = state.blogCategory === cat;
+                    return `
+                      <button
+                        type="button"
+                        data-blog-cat="${cat}"
+                        class="px-4 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-ink text-white'
+                            : 'bg-surface border border-hairline text-slateWarm hover:text-ink'
+                        }"
+                      >
+                        ${cat}
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+
+              <div class="relative w-full lg:w-72">
+                <input
+                  type="search"
+                  id="blog-search-input"
+                  value="${escapeHtml(state.blogSearch)}"
+                  placeholder="Search articles..."
+                  aria-label="Search blog articles"
+                  class="w-full px-4 py-2.5 rounded-full border border-hairline bg-surface text-sm text-ink placeholder:text-slateWarm focus:outline-none focus:border-ink transition-colors"
+                />
+              </div>
+            </div>
+
+            <!-- Editorial Post Grid -->
+            ${
+              filtered.length === 0
+                ? `
+              <div class="rounded-card border border-hairline bg-surface p-12 text-center space-y-2">
+                <p class="font-editorial text-2xl text-ink">No matching articles found</p>
+                <p class="text-sm text-slateWarm">Try clearing your search term or selecting a different category filter.</p>
+              </div>
+            `
+                : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                ${filtered
+                  .map(
+                    (post) => `
+                  <article class="reveal-on-scroll rounded-card border border-hairline bg-surface overflow-hidden flex flex-col hover:border-ink/35 transition-all">
+                    <div
+                      data-open-post="${escapeHtml(post.id)}"
+                      class="h-52 overflow-hidden cursor-pointer"
+                    >
+                      ${renderCoverVisual(post.coverTheme, post.coverImage, post.title)}
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                      <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slateWarm mb-3">
+                        <span class="px-2.5 py-0.5 rounded-full bg-periwinkle text-periwinkleInk font-medium">${escapeHtml(post.category)}</span>
+                        <span>${formatDate(post.date)} · ${escapeHtml(post.readTime)}</span>
+                      </div>
+                      <h2
+                        data-open-post="${escapeHtml(post.id)}"
+                        class="font-editorial text-2xl leading-snug text-ink hover:text-forest transition-colors cursor-pointer"
+                      >
+                        ${escapeHtml(post.title)}
+                      </h2>
+                      <p class="text-sm text-slateWarm mt-2.5 leading-relaxed flex-1">
+                        ${escapeHtml(post.excerpt)}
+                      </p>
+                      <div class="pt-4 mt-5 border-t border-hairline flex items-center justify-between gap-3">
+                        <button
+                          type="button"
+                          data-open-post="${escapeHtml(post.id)}"
+                          class="text-xs font-medium text-ink hover:text-forest transition-colors cursor-pointer"
+                        >
+                          Read full article →
+                        </button>
+                        ${
+                          state.isAdmin
+                            ? `
+                          <div class="flex items-center gap-2">
+                            <button
+                              type="button"
+                              data-edit-post="${escapeHtml(post.id)}"
+                              class="px-3 py-1 rounded-full border border-hairline text-xs font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              data-delete-post="${escapeHtml(post.id)}"
+                              class="px-3 py-1 rounded-full border border-red-200 text-xs font-medium text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        `
+                            : ''
+                        }
+                      </div>
+                    </div>
+                  </article>
+                `
+                  )
+                  .join('')}
+              </div>
+            `
+            }
+          </div>
+        `;
+      }
+
+      // Resume writing automatically follows the highest-ranked blog post.
+      // A new post starts at 50; existing posts without a score start at 0.
+      // Ties are resolved by publication date, then creation time.
+      function getResumeRecommendationScore(post) {
+        const raw = post && (post.resumeRecommendation ?? post.recommendationScore);
+        const score = Number(raw);
+        if (raw !== undefined && raw !== null && Number.isFinite(score)) {
+          return Math.max(0, Math.min(100, score));
+        }
+        return post && (post.recommended === true || post.featured === true) ? 50 : 0;
+      }
+
+      function getResumeFeaturedPost() {
+        return state.posts.slice().sort((a, b) => {
+          const scoreDiff = getResumeRecommendationScore(b) - getResumeRecommendationScore(a);
+          if (scoreDiff) return scoreDiff;
+          const dateDiff = String(b.createdAt || b.date || '').localeCompare(String(a.createdAt || a.date || ''));
+          if (dateDiff) return dateDiff;
+          return String(a.title || '').localeCompare(String(b.title || ''));
+        })[0] || null;
+      }
+
+      function renderResumeWriting() {
+        const post = getResumeFeaturedPost();
+        if (!post) {
+          return '<p class="text-[#7E848C]">No blog articles have been published yet.</p>';
         }
 
-        // 3. Listen for clicks to toggle theme
-        themeToggle.addEventListener('click', () => {
-            body.classList.toggle('dark-theme');
-            
-            // Check if dark mode is now active
-            if (body.classList.contains('dark-theme')) {
-                themeToggle.innerHTML = '☀️';
-                // Save preference to localStorage
-                localStorage.setItem('theme', 'dark');
-            } else {
-                themeToggle.innerHTML = '🌙';
-                // Save preference to localStorage
-                localStorage.setItem('theme', 'light');
-            }
+        const postDate = new Date(String(post.date || '') + 'T12:00:00');
+        const dateLabel = Number.isNaN(postDate.getTime())
+          ? String(post.date || '')
+          : postDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+        const title = escapeHtml(post.title || 'Untitled article');
+        const excerpt = escapeHtml(post.excerpt || 'Read the featured article in the Grandmaster Academy journal.');
+        const postId = escapeHtml(post.id || '');
+        const category = escapeHtml(post.category || 'Article');
+
+        return `
+          <article class="resume-featured-writing space-y-1.5" data-resume-featured-post="${postId}">
+            <p class="text-[9px] uppercase tracking-[0.12em] resume-red font-semibold">Featured article · ${getResumeRecommendationScore(post)}/100</p>
+            <h3 class="text-[11px] leading-[1.45] font-semibold text-[#3652A4]">
+              <a href="#/blog" data-open-post="${postId}" class="resume-link-accent resume-clickable">${title} ↗</a>
+            </h3>
+            <p class="resume-red text-[10.5px] font-medium">Grandmaster Journal · ${dateLabel} · ${category}</p>
+            <p class="text-[#454A52] pt-0.5">${excerpt}</p>
+          </article>
+        `;
+      }
+
+      function renderResumePage() {
+        return `
+          <div class="page-reveal space-y-6">
+            <!-- Action Bar (Hidden in Print) -->
+            <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-card border border-hairline bg-surface p-4 sm:p-5">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-forest">CURRICULUM VITAE · EDITORIAL SHEET</p>
+                <p class="text-sm text-ink font-medium">Two-column curriculum layout styled after the reference sheet with forest, terracotta red &amp; slate-blue accents.</p>
+              </div>
+              <button
+                type="button"
+                id="btn-print-resume"
+                class="px-5 py-2.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-forest transition-colors cursor-pointer shrink-0"
+              >
+                Download / Print PDF
+              </button>
+            </div>
+
+            <!-- Mint-Sage Frame Matching Reference Photo -->
+            <div class="resume-frame-wrap rounded-deck border border-[#A8C8BE] bg-gradient-to-br from-[#CBE3DC] via-[#BBD8CF] to-[#A7C8BE] p-4 sm:p-10 lg:p-14 flex justify-center">
+              <article class="print-sheet resume-archival-sheet w-full max-w-[820px] p-7 sm:p-12 lg:p-14 space-y-9 border border-[#E7ECEA]">
+                <!-- Header Row: Tracked Uppercase Name + Thin Bordered [2026] Year Box -->
+                <header class="resume-print-header flex items-start justify-between gap-4">
+                  <div class="space-y-3">
+                    <h1 class="text-base sm:text-lg font-semibold tracking-[0.18em] uppercase text-[#171A1F]">
+                      IMHANZE SOLOMON
+                    </h1>
+                    <div class="text-[11px] leading-[1.65] text-[#5F656D] space-y-0.5">
+                      <p class="font-medium text-[#2E343B]"><a class="resume-clickable" href="https://www.instagram.com/imhanzesolomon/" target="_blank" rel="noopener noreferrer">@imhanzesolomon</a></p>
+                      <p><a class="resume-red font-medium hover:underline" href="mailto:nemejohn62@gmail.com">nemejohn62@gmail.com</a></p>
+                      <p>Nigerian Nationality</p>
+                      <p>Based in Lagos, NG</p>
+                      <p class="font-medium pt-0.5">
+                        <a class="resume-clickable" href="https://www.linkedin.com/search/results/people/?keywords=Imhanze%20Solomon" target="_blank" rel="noopener noreferrer" title="Search LinkedIn for Imhanze Solomon">LinkedIn</a>
+                        <span aria-hidden="true"> · </span>
+                        <a class="resume-clickable" href="https://www.instagram.com/imhanzesolomon/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                      </p>
+                      <p class="resume-accent font-medium"><a class="resume-clickable" href="#/blog">Grandmaster Academy · Blog</a></p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 border border-[#8D949E] text-[10.5px] font-medium tracking-[0.12em] text-[#4C525A]">
+                    2026
+                  </span>
+                </header>
+
+                <!-- Two-Column Editorial Body -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 text-[11px] leading-[1.64]">
+                  <!-- Left Column -->
+                  <div class="space-y-7">
+                    <section class="print-break-inside space-y-3.5">
+                      <h2 class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#171A1F] pb-1 border-b border-[#ECEFEF]">
+                        WORK EXPERIENCE
+                      </h2>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">Founder &amp; Lead Science Educator</p>
+                        <p class="resume-red text-[10.5px] font-medium">Grandmaster Academy, Lagos. 2021–Present</p>
+                        <p class="text-[#454A52] pt-0.5">
+                          Built a hybrid physical and live-online tutorial school serving 1,200+ secondary and undergraduate science learners with a 96% target exam pass rate.
+                        </p>
+                      </div>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">Senior Biology &amp; Exam Prep Tutor</p>
+                        <p class="resume-red text-[10.5px] font-medium">Independent Cohorts, Lagos. 2019–2021</p>
+                        <p class="text-[#454A52] pt-0.5">
+                          Directed WAEC, UTME, and A-Level revision sprints centered on blank-page diagram reconstruction and practical specimen rubrics.
+                        </p>
+                      </div>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">Undergraduate Lab Peer Mentor</p>
+                        <p class="resume-red text-[10.5px] font-medium">Microbiology Practical Sessions. 2018–2019</p>
+                        <p class="text-[#454A52] pt-0.5">
+                          Guided junior cohorts through Gram staining, aseptic transfer, serial dilution, and bright-field microscopy logs.
+                        </p>
+                      </div>
+                    </section>
+
+                    <section class="print-break-inside space-y-3.5">
+                      <h2 class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#171A1F] pb-1 border-b border-[#ECEFEF]">
+                        TALKS &amp; WORKSHOPS
+                      </h2>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">Visualizing Microbial Cell Walls</p>
+                        <p class="resume-red text-[10.5px] font-medium">Grandmaster Open Seminar, Lagos. 2026</p>
+                        <p class="text-[#454A52] pt-0.5">
+                          Hands-on workshop translating peptidoglycan structure directly into staining troubleshooting logic.
+                        </p>
+                      </div>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">Blank-Page Active Recall Lab</p>
+                        <p class="resume-red text-[10.5px] font-medium">Hybrid Student Summit. 2025</p>
+                        <p class="text-[#454A52] pt-0.5">
+                          Structured 25-minute retrieval sprint replacing passive textbook highlighting before finals.
+                        </p>
+                      </div>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">Biology Practical Rubric Clinic</p>
+                        <p class="resume-red text-[10.5px] font-medium">Pre-Exam Intensive Series. 2024</p>
+                        <p class="text-[#454A52] pt-0.5">
+                          Proportion, horizontal labeling, magnification math, and observable feature phrasing.
+                        </p>
+                      </div>
+                    </section>
+
+                    <section class="print-break-inside space-y-2.5">
+                      <h2 class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#171A1F] pb-1 border-b border-[#ECEFEF]">
+                        RECOGNITION
+                      </h2>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">96% Cohort Distinction Benchmark</p>
+                        <p class="resume-red text-[10.5px] font-medium">Grandmaster Academy Annual Audit, 2025</p>
+                        <p class="text-[#454A52] pt-0.5">
+                          Sustained pass rate across consecutive hybrid WAEC, UTME, and life-science cohorts.
+                        </p>
+                      </div>
+                    </section>
+                  </div>
+
+                  <!-- Right Column -->
+                  <div class="space-y-7">
+                    <section class="print-break-inside space-y-3.5">
+                      <h2 class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#171A1F] pb-1 border-b border-[#ECEFEF]">
+                        EDUCATION
+                      </h2>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">B.Sc. Microbiology</p>
+                        <p class="resume-red text-[10.5px] font-medium">Bachelor of Science Graduate</p>
+                        <p class="text-[#454A52] pt-0.5">
+                          Medical &amp; General Microbiology, Microbial Genetics, Immunology, Biochemistry, and Biosafety.
+                        </p>
+                      </div>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">Hybrid Curriculum Design</p>
+                        <p class="resume-red text-[10.5px] font-medium">Applied Pedagogy Practice, 2022</p>
+                      </div>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">Laboratory Quality &amp; Biosafety</p>
+                        <p class="resume-red text-[10.5px] font-medium">Aseptic Media &amp; Microscopy Standards</p>
+                      </div>
+                    </section>
+
+                    <section class="print-break-inside space-y-3.5">
+                      <h2 class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#171A1F] pb-1 border-b border-[#ECEFEF]">
+                        SKILLS
+                      </h2>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">Microbiology &amp; Life Sciences</p>
+                        <p class="text-[#454A52]">
+                          Bacteriology, Gram Staining, Culture Media, Sterilization, Microbial Genetics, Immunology, Enzyme Kinetics.
+                        </p>
+                      </div>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">Instruction &amp; Assessment</p>
+                        <p class="text-[#454A52]">
+                          First-Principles Decomposition, Practical Rubric Calibration, Weekly Diagnostic Design, Cohort Mentorship.
+                        </p>
+                      </div>
+                      <div class="space-y-0.5">
+                        <p class="resume-accent font-semibold">Hybrid Delivery Tools</p>
+                        <p class="text-[#454A52]">
+                          Live Multi-Camera Streaming, Annotated Diagram Decks, Markdown Study Guides, Progress Telemetry.
+                        </p>
+                      </div>
+                    </section>
+
+                    <section class="print-break-inside space-y-3.5">
+                      <h2 class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#171A1F] pb-1 border-b border-[#ECEFEF]">
+                        WRITING
+                      </h2>
+                      ${renderResumeWriting()}
+                    </section>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =========================================================================
+         5. MODALS: RICH READING VIEW, BOOKING, & PASSWORD-GATED ADMIN CMS
+         ========================================================================= */
+      function closeModal() {
+        const root = document.getElementById('modal-root');
+        if (root) root.innerHTML = '';
+        document.body.style.overflow = '';
+      }
+
+      function openModalShell(innerHtml, maxWidthClass) {
+        closeMobileDrawer();
+        const root = document.getElementById('modal-root');
+        if (!root) return;
+        document.body.style.overflow = 'hidden';
+        root.innerHTML = `
+          <div
+            id="modal-backdrop"
+            class="fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          >
+            <div class="w-full ${maxWidthClass || 'max-w-2xl'} rounded-2xl bg-surface border border-hairline shadow-2xl overflow-hidden my-auto">
+              ${innerHtml}
+            </div>
+          </div>
+        `;
+        const backdrop = document.getElementById('modal-backdrop');
+        if (backdrop) {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal();
+          });
+        }
+        root.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', closeModal);
         });
-    </script>
+      }
+
+      function openPostReader(postId) {
+        const post = state.posts.find((p) => p.id === postId);
+        if (!post) return;
+        openModalShell(
+          `
+            <div class="relative h-52 sm:h-60 overflow-hidden">
+              ${renderCoverVisual(post.coverTheme, post.coverImage, post.title)}
+              <button
+                type="button"
+                data-close-modal
+                aria-label="Close article"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-ink/70 text-white hover:bg-ink flex items-center justify-center cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+            <div class="p-6 sm:p-8 max-h-[70vh] overflow-y-auto">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono text-slateWarm mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-periwinkle text-periwinkleInk font-medium">${escapeHtml(post.category)}</span>
+                <span>${formatDate(post.date)}</span>
+                <span>·</span>
+                <span>${escapeHtml(post.readTime)}</span>
+              </div>
+              <h2 class="font-editorial text-3xl sm:text-4xl text-ink leading-tight font-bold">
+                ${escapeHtml(post.title)}
+              </h2>
+              <p class="text-sm sm:text-base text-slateWarm mt-3 pb-6 border-b border-hairline">
+                ${escapeHtml(post.excerpt)}
+              </p>
+              <div class="article-prose pt-4">
+                ${renderMarkdownBody(post.body)}
+              </div>
+            </div>
+          `,
+          'max-w-3xl'
+        );
+      }
+
+      const ACADEMY_CONTACT_EMAIL = 'nemejohn62@gmail.com';
+
+      function formatBookingSubject(values) {
+        const applicant = values.name || 'Student';
+        const track = values.format ? ` — ${values.format}` : '';
+        return `Tutoring Session Request: ${applicant}${track}`;
+      }
+
+      function formatBookingSummary(values) {
+        return [
+          'Hello Imhanze / Grandmaster Academy Team,',
+          '',
+          'I would like to request a tutoring session with the following details:',
+          '',
+          'STUDENT / APPLICANT DETAILS',
+          `• Full Name: ${values.name || 'Not provided'}`,
+          `• Email Address: ${values.email || 'Not provided'}`,
+          `• WhatsApp Number: ${values.whatsapp || 'Not provided'}`,
+          '',
+          'SESSION PREFERENCES',
+          `• Preferred Format: ${values.format || 'Not specified'}`,
+          `• Preferred Date: ${values.date || 'Flexible / No preference'}`,
+          `• Preferred Time Window: ${values.time || 'Flexible / No preference'}`,
+          '',
+          'SUBJECT OR EXAMINATION GOAL',
+          values.goal || 'Not provided',
+          '',
+          'Please let me know available slots and next steps to confirm this session.',
+          '',
+          `Kind regards,`,
+          values.name || 'Applicant',
+        ].join('\n');
+      }
+
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {
+            // Fall through to execCommand fallback
+          }
+        }
+        try {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          const copied = document.execCommand('copy');
+          helper.remove();
+          return Boolean(copied);
+        } catch {
+          return false;
+        }
+      }
+
+      function buildMailtoHref(values, bodyText) {
+        const subject = encodeURIComponent(formatBookingSubject(values));
+        const body = encodeURIComponent(bodyText);
+        return `mailto:${ACADEMY_CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      }
+
+      function openBookingModal() {
+        openModalShell(
+          `
+            <div class="p-6 sm:p-8 space-y-5">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-forest">GRANDMASTER ACADEMY</p>
+                  <h2 class="font-editorial text-3xl text-ink mt-1 font-bold">Book a <span class="font-script font-normal text-4xl">tutoring session</span></h2>
+                  <p class="text-sm text-slateWarm mt-2">Fill in your details to prepare a formatted email to <span class="font-medium text-ink">${ACADEMY_CONTACT_EMAIL}</span> and copy the summary to your clipboard so you only need to click send.</p>
+                </div>
+                <button type="button" data-close-modal aria-label="Close modal" class="w-8 h-8 rounded-full border border-hairline text-slateWarm hover:text-ink cursor-pointer">✕</button>
+              </div>
+
+              <form id="booking-form" class="space-y-4" novalidate>
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="booking-name" class="block text-xs font-medium text-ink mb-1">Full name *</label>
+                    <input id="booking-name" name="name" type="text" required autocomplete="name" maxlength="120" placeholder="e.g. Adaobi Nwosu" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink">
+                  </div>
+                  <div>
+                    <label for="booking-email" class="block text-xs font-medium text-ink mb-1">Email address *</label>
+                    <input id="booking-email" name="email" type="email" required autocomplete="email" maxlength="160" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="booking-whatsapp" class="block text-xs font-medium text-ink mb-1">WhatsApp number</label>
+                    <input id="booking-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="40" placeholder="+234..." class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink">
+                  </div>
+                  <div>
+                    <label for="booking-format" class="block text-xs font-medium text-ink mb-1">Preferred format *</label>
+                    <select id="booking-format" name="format" required class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink">
+                      <option value="">Select a format</option>
+                      <option>Hybrid Track (Lagos Center + Live Stream)</option>
+                      <option>Live Online 1-on-1 Mentorship</option>
+                      <option>Microbiology &amp; Practical Exam Clinic</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="booking-date" class="block text-xs font-medium text-ink mb-1">Preferred date</label>
+                    <input id="booking-date" name="date" type="date" min="${new Date().toISOString().slice(0, 10)}" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink">
+                  </div>
+                  <div>
+                    <label for="booking-time" class="block text-xs font-medium text-ink mb-1">Preferred time</label>
+                    <select id="booking-time" name="time" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink">
+                      <option value="">No preference</option>
+                      <option>Morning (9am–12pm)</option>
+                      <option>Afternoon (12pm–4pm)</option>
+                      <option>Evening (4pm–7pm)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="booking-goal" class="block text-xs font-medium text-ink mb-1">Subject or examination goal *</label>
+                  <textarea id="booking-goal" name="goal" rows="3" required maxlength="2000" placeholder="Tell us the subject, exam, topic, or learning goal you are preparing for..." class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink"></textarea>
+                </div>
+
+                <p class="text-[11px] text-slateWarm">Copies your formatted session request to your clipboard and opens a pre-filled email draft to <span class="font-medium text-ink">${ACADEMY_CONTACT_EMAIL}</span> so you only need to press send.</p>
+                <p id="booking-form-status" class="hidden text-sm rounded-xl px-3 py-2" role="status" aria-live="polite"></p>
+
+                <div id="booking-summary-panel" class="hidden space-y-2.5 p-4 rounded-xl border border-hairline bg-canvas">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slateWarm">Formatted Session Summary</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button type="button" id="booking-copy-btn" class="px-3.5 py-1.5 rounded-full border border-hairline bg-surface text-xs font-medium text-ink hover:border-ink cursor-pointer">
+                        Copy summary
+                      </button>
+                      <a id="booking-mailto-link" href="mailto:${ACADEMY_CONTACT_EMAIL}" class="px-3.5 py-1.5 rounded-full bg-ink text-white text-xs font-medium hover:bg-forest transition-colors">
+                        Open mail app ↗
+                      </a>
+                    </div>
+                  </div>
+                  <pre id="booking-summary-preview" class="text-[11.5px] text-ink whitespace-pre-wrap leading-relaxed font-sans bg-surface/70 p-3 rounded-lg border border-hairline max-h-48 overflow-y-auto"></pre>
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-2">
+                  <button type="button" data-close-modal class="px-4 py-2.5 rounded-full border border-hairline text-xs font-medium text-slateWarm hover:text-ink cursor-pointer">Close</button>
+                  <button id="booking-submit" type="submit" class="px-5 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-medium hover:bg-forest transition-colors cursor-pointer">Copy &amp; open mail draft</button>
+                </div>
+              </form>
+            </div>
+          `,
+          'max-w-2xl'
+        );
+
+        const form = document.getElementById('booking-form');
+        const submitButton = document.getElementById('booking-submit');
+        const status = document.getElementById('booking-form-status');
+        const summaryPanel = document.getElementById('booking-summary-panel');
+        const summaryPreview = document.getElementById('booking-summary-preview');
+        const copyBtn = document.getElementById('booking-copy-btn');
+        const mailtoLink = document.getElementById('booking-mailto-link');
+
+        if (!form) return;
+
+        let latestSummary = '';
+
+        const prepareDraft = async (values) => {
+          latestSummary = formatBookingSummary(values);
+          if (summaryPreview) summaryPreview.textContent = latestSummary;
+          const mailtoHref = buildMailtoHref(values, latestSummary);
+          if (mailtoLink) mailtoLink.href = mailtoHref;
+          if (summaryPanel) summaryPanel.classList.remove('hidden');
+
+          const copied = await copyTextToClipboard(latestSummary);
+          if (status) {
+            status.className = 'text-sm rounded-xl px-3 py-2 bg-emerald-50 text-emerald-900';
+            status.textContent = copied
+              ? `Session details copied to your clipboard and mail draft opened for ${ACADEMY_CONTACT_EMAIL}. Paste if needed, then click Send.`
+              : `Mail draft prepared for ${ACADEMY_CONTACT_EMAIL}. Use "Copy summary" below to copy the details, then click Send.`;
+            status.classList.remove('hidden');
+          }
+
+          window.location.href = mailtoHref;
+          showToast(copied ? 'Session summary copied & mail draft opened.' : 'Mail draft prepared.');
+        };
+
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            if (!latestSummary) return;
+            const copied = await copyTextToClipboard(latestSummary);
+            if (copied) {
+              copyBtn.textContent = 'Copied ✓';
+              showToast('Formatted session details copied to clipboard.');
+              setTimeout(() => {
+                if (copyBtn) copyBtn.textContent = 'Copy summary';
+              }, 2000);
+            } else {
+              if (summaryPreview && window.getSelection) {
+                const range = document.createRange();
+                range.selectNodeContents(summaryPreview);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+              }
+              showToast('Summary highlighted—press Ctrl/Cmd+C to copy.', 'info');
+            }
+          });
+        }
+
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const raw = Object.fromEntries(new FormData(form).entries());
+          if (raw._honey) return;
+
+          if (!form.reportValidity()) {
+            if (status) {
+              status.className = 'text-sm rounded-xl px-3 py-2 bg-red-50 text-red-800';
+              status.textContent = 'Please complete all required fields (*) before preparing your session request.';
+              status.classList.remove('hidden');
+            }
+            return;
+          }
+
+          const values = {
+            name: String(raw.name || '').trim(),
+            email: String(raw.email || '').trim(),
+            whatsapp: String(raw.whatsapp || '').trim(),
+            format: String(raw.format || '').trim(),
+            date: String(raw.date || '').trim(),
+            time: String(raw.time || '').trim(),
+            goal: String(raw.goal || '').trim(),
+          };
+
+          if (submitButton) submitButton.textContent = 'Update & open mail draft';
+          await prepareDraft(values);
+        });
+      }
+
+      /* GitHub Contents API helper for serverless repo commits */
+      async function githubPutFile(path, base64Content, commitMessage) {
+        const cfg = state.ghConfig;
+        if (!cfg.token || !cfg.owner || !cfg.repo) {
+          return { skipped: true };
+        }
+        const endpoint = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
+        let sha;
+        try {
+          const checkRes = await fetch(`${endpoint}?ref=${encodeURIComponent(cfg.branch || 'main')}`, {
+            headers: {
+              Authorization: `Bearer ${cfg.token}`,
+              Accept: 'application/vnd.github+json',
+            },
+          });
+          if (checkRes.ok) {
+            const existing = await checkRes.json();
+            sha = existing.sha;
+          }
+        } catch {
+          // Proceed without sha for new file
+        }
+
+        const payload = {
+          message: commitMessage,
+          content: base64Content,
+          branch: cfg.branch || 'main',
+        };
+        if (sha) payload.sha = sha;
+
+        const res = await fetch(endpoint, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${cfg.token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          throw new Error(`GitHub API returned ${res.status}`);
+        }
+        return { committed: true };
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        bytes.forEach((b) => {
+          binary += String.fromCharCode(b);
+        });
+        return btoa(binary);
+      }
+
+      function openAdminModal() {
+        const cfg = state.ghConfig;
+
+        if (!state.isAdmin) {
+          openModalShell(
+            `
+              <div class="p-6 sm:p-8 space-y-6">
+                <div class="flex items-start justify-between gap-4 border-b border-hairline pb-4">
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-slateWarm">RESTRICTED WORKSPACE · ADMIN</p>
+                    <h2 class="font-editorial text-3xl text-ink mt-1 font-bold">
+                      Editor <span class="font-script font-normal text-4xl">Access</span>
+                    </h2>
+                  </div>
+                  <button type="button" data-close-modal aria-label="Close admin login" class="w-8 h-8 rounded-full border border-hairline text-slateWarm hover:text-ink cursor-pointer">✕</button>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slateWarm leading-relaxed">
+                  Enter the administrator passcode to unlock article creation, editing, deletion, and repository settings.
+                </p>
+
+                <form id="admin-passcode-form" class="space-y-4">
+                  <div>
+                    <label for="admin-passcode-input" class="block text-xs font-semibold text-ink mb-1.5">Admin Passcode</label>
+                    <input
+                      type="password"
+                      id="admin-passcode-input"
+                      name="passcode"
+                      required
+                      autocomplete="current-password"
+                      placeholder="Enter admin passcode"
+                      class="w-full px-4 py-2.5 rounded-xl border border-hairline bg-canvas text-sm text-ink focus:outline-none focus:border-ink"
+                    />
+                    <p id="admin-passcode-error" class="hidden mt-2 text-xs font-medium text-red-700">
+                      Incorrect passcode. Editing remains locked.
+                    </p>
+                  </div>
+
+                  <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" data-close-modal class="px-4 py-2 rounded-full border border-hairline text-xs font-medium text-slateWarm hover:text-ink cursor-pointer">
+                      Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-semibold hover:bg-forestLight transition-colors cursor-pointer">
+                      Unlock Editing
+                    </button>
+                  </div>
+                </form>
+              </div>
+            `,
+            'max-w-md'
+          );
+
+          const passcodeForm = document.getElementById('admin-passcode-form');
+          const passcodeInput = document.getElementById('admin-passcode-input');
+          const passcodeError = document.getElementById('admin-passcode-error');
+          if (passcodeInput) setTimeout(() => passcodeInput.focus(), 40);
+
+          if (passcodeForm && passcodeInput) {
+            passcodeForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              if (passcodeInput.value === ADMIN_PASSCODE) {
+                setAdminAuth(true);
+                closeModal();
+                navigate('blog');
+                showToast('Passcode verified. Editor controls unlocked.');
+              } else {
+                if (passcodeError) passcodeError.classList.remove('hidden');
+                passcodeInput.select();
+                showToast('Incorrect passcode.', 'error');
+              }
+            });
+          }
+          return;
+        }
+
+        const decapYaml = [
+          'backend:',
+          '  name: github',
+          `  repo: ${cfg.owner}/${cfg.repo}`,
+          `  branch: ${cfg.branch || 'main'}`,
+          'media_folder: "public/images"',
+          'public_folder: "/images"',
+          'collections:',
+          '  - name: "posts"',
+          '    label: "Blog Posts"',
+          '    folder: "content/posts"',
+          '    format: "json"',
+          '    create: true',
+          '    slug: "{{slug}}"',
+          '    fields:',
+          '      - { label: "Title", name: "title", widget: "string" }',
+          '      - { label: "Category", name: "category", widget: "select", options: ["Microbiology", "Study Hacks", "Academy Updates", "Exam Prep"] }',
+          '      - { label: "Cover Image", name: "coverImage", widget: "image", required: false }',
+          '      - { label: "Body", name: "body", widget: "markdown" }',
+        ].join('\n');
+
+        openModalShell(
+          `
+            <div class="p-6 sm:p-8 space-y-5 max-h-[88vh] overflow-y-auto">
+              <div class="flex items-start justify-between gap-4 border-b border-hairline pb-4">
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-forest">AUTHENTICATED · ADMIN STUDIO</p>
+                  <h2 class="font-editorial text-3xl text-ink mt-1 font-bold">
+                    Content &amp; <span class="font-script font-normal text-4xl">Sync</span>
+                  </h2>
+                </div>
+                <button type="button" data-close-modal aria-label="Close admin panel" class="w-8 h-8 rounded-full border border-hairline text-slateWarm hover:text-ink cursor-pointer">✕</button>
+              </div>
+
+              <div class="p-4 rounded-xl bg-canvas border border-hairline flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="space-y-0.5">
+                  <p class="font-semibold text-ink">Editor Session Active</p>
+                  <p class="text-slateWarm">Published articles: ${state.posts.length} · Local &amp; GitHub sync ready</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    id="btn-modal-new-post"
+                    class="px-4 py-2 rounded-full bg-ink text-white font-semibold hover:bg-forestLight transition-colors cursor-pointer"
+                  >
+                    + Write Article
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-admin-logout"
+                    class="px-3.5 py-2 rounded-full border border-hairline text-slateWarm hover:text-ink font-medium cursor-pointer"
+                  >
+                    Lock Session
+                  </button>
+                </div>
+              </div>
+
+              <form id="gh-auth-form" class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-mono text-slateWarm mb-1">Repo Owner</label>
+                    <input type="text" name="owner" value="${escapeHtml(cfg.owner)}" class="w-full px-3 py-2 rounded-xl border border-hairline bg-canvas text-xs font-mono" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-mono text-slateWarm mb-1">Repo Name</label>
+                    <input type="text" name="repo" value="${escapeHtml(cfg.repo)}" class="w-full px-3 py-2 rounded-xl border border-hairline bg-canvas text-xs font-mono" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-mono text-slateWarm mb-1">Branch</label>
+                    <input type="text" name="branch" value="${escapeHtml(cfg.branch)}" class="w-full px-3 py-2 rounded-xl border border-hairline bg-canvas text-xs font-mono" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono text-slateWarm mb-1">GitHub Personal Access Token (optional)</label>
+                  <input type="password" name="token" value="${escapeHtml(cfg.token)}" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-hairline bg-canvas text-xs font-mono" />
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <button type="button" id="btn-toggle-decap" class="text-xs font-mono text-slateWarm underline hover:text-ink cursor-pointer">
+                    Toggle Decap config.yml preview
+                  </button>
+                  <button type="submit" class="px-5 py-2 rounded-full bg-ink text-white text-xs font-medium hover:bg-forest transition-colors cursor-pointer">
+                    Save Repository Settings
+                  </button>
+                </div>
+              </form>
+
+              <pre id="decap-config-preview" class="hidden p-4 rounded-xl bg-ink text-periwinkle font-mono text-[11px] overflow-x-auto leading-relaxed">${escapeHtml(decapYaml)}</pre>
+            </div>
+          `,
+          'max-w-xl'
+        );
+
+        const modalNewPostBtn = document.getElementById('btn-modal-new-post');
+        if (modalNewPostBtn) {
+          modalNewPostBtn.addEventListener('click', () => {
+            closeModal();
+            navigate('blog');
+            setTimeout(() => openPostEditor(null), 40);
+          });
+        }
+
+        const logoutBtn = document.getElementById('btn-admin-logout');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => {
+            setAdminAuth(false);
+            closeModal();
+            renderCurrentRoute();
+            showToast('Admin session locked.');
+          });
+        }
+
+        const decapBtn = document.getElementById('btn-toggle-decap');
+        const decapPre = document.getElementById('decap-config-preview');
+        if (decapBtn && decapPre) {
+          decapBtn.addEventListener('click', () => {
+            decapPre.classList.toggle('hidden');
+          });
+        }
+
+        const ghForm = document.getElementById('gh-auth-form');
+        if (ghForm) {
+          ghForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(ghForm);
+            saveGhConfig({
+              owner: String(fd.get('owner') || '').trim(),
+              repo: String(fd.get('repo') || '').trim(),
+              branch: String(fd.get('branch') || 'main').trim(),
+              token: String(fd.get('token') || '').trim(),
+            });
+            closeModal();
+            showToast('Repository settings saved.');
+          });
+        }
+      }
+
+      function openPostEditor(existingPostId) {
+        if (!state.isAdmin) {
+          openAdminModal();
+          return;
+        }
+        const existing = existingPostId ? state.posts.find((p) => p.id === existingPostId) : null;
+        let uploadedImageDataUrl = existing ? existing.coverImage || '' : '';
+        let uploadedFilename = '';
+
+        openModalShell(
+          `
+            <div class="p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-forest">
+                    ${existing ? 'EDIT ARTICLE' : 'NEW ARTICLE'}
+                  </p>
+                  <h2 class="font-editorial text-3xl text-ink mt-0.5 font-bold">
+                    ${existing ? 'Update post' : 'Publish to Blog'}
+                  </h2>
+                </div>
+                <button type="button" data-close-modal class="w-8 h-8 rounded-full border border-hairline text-slateWarm hover:text-ink cursor-pointer">✕</button>
+              </div>
+
+              <form id="post-editor-form" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-medium text-ink mb-1">Title</label>
+                  <input type="text" name="title" required value="${escapeHtml(existing ? existing.title : '')}" placeholder="e.g. Understanding Bacterial Growth Curves" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label class="block text-xs font-medium text-ink mb-1">Category</label>
+                    <select name="category" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink">
+                      ${['Microbiology', 'Study Hacks', 'Academy Updates', 'Exam Prep']
+                        .map(
+                          (cat) =>
+                            `<option value="${cat}" ${existing && existing.category === cat ? 'selected' : ''}>${cat}</option>`
+                        )
+                        .join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-ink mb-1">Cover Theme</label>
+                    <select name="coverTheme" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink">
+                      ${['forest', 'periwinkle', 'slate', 'sage', 'obsidian']
+                        .map(
+                          (theme) =>
+                            `<option value="${theme}" ${existing && existing.coverTheme === theme ? 'selected' : ''}>${theme}</option>`
+                        )
+                        .join('')}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-ink mb-1">Cover Image (optional upload)</label>
+                  <input type="file" id="post-cover-upload" accept="image/*" class="w-full text-xs text-slateWarm file:mr-3 file:px-3 file:py-1.5 file:rounded-full file:border-0 file:bg-periwinkle file:text-periwinkleInk file:font-medium" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-ink mb-1">Excerpt</label>
+                  <input type="text" name="excerpt" required value="${escapeHtml(existing ? existing.excerpt : '')}" placeholder="One-sentence summary shown on cards..." class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-ink mb-1" for="resume-recommendation-score">Resume recommendation score (0–100)</label>
+                  <input id="resume-recommendation-score" type="number" name="resumeRecommendation" min="0" max="100" step="1" value="${existing ? escapeHtml(existing.resumeRecommendation ?? existing.recommendationScore ?? 0) : 50}" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm focus:outline-none focus:border-ink" />
+                  <p class="mt-1 text-[11px] leading-relaxed text-slateWarm">The highest-scoring article is automatically featured on the resume. New posts start at 50; ties go to the newest post. Editing the blog title updates the resume title automatically.</p>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-ink mb-1">Body (supports ### headings and - bullet lists)</label>
+                  <textarea name="body" rows="6" required class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-canvas text-sm font-mono focus:outline-none focus:border-ink">${escapeHtml(existing ? existing.body : '')}</textarea>
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-2">
+                  <button type="button" data-close-modal class="px-4 py-2 rounded-full border border-hairline text-xs font-medium text-slateWarm hover:text-ink cursor-pointer">Cancel</button>
+                  <button type="submit" class="px-5 py-2 rounded-full bg-forest text-white text-xs sm:text-sm font-medium hover:bg-ink transition-colors cursor-pointer">
+                    ${existing ? 'Save Changes' : 'Publish Article'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          `,
+          'max-w-2xl'
+        );
+
+        const fileInput = document.getElementById('post-cover-upload');
+        if (fileInput) {
+          fileInput.addEventListener('change', () => {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+            uploadedFilename = `${Date.now()}-${slugify(file.name.replace(/\.[^.]+$/, ''))}.png`;
+            const reader = new FileReader();
+            reader.onload = () => {
+              uploadedImageDataUrl = String(reader.result || '');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        const editorForm = document.getElementById('post-editor-form');
+        if (editorForm) {
+          editorForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = new FormData(editorForm);
+            const title = String(fd.get('title') || '').trim();
+            const category = String(fd.get('category') || 'Microbiology');
+            const coverTheme = String(fd.get('coverTheme') || 'forest');
+            const excerpt = String(fd.get('excerpt') || '').trim();
+            const body = String(fd.get('body') || '').trim();
+            const recommendationInput = Number(fd.get('resumeRecommendation'));
+            const resumeRecommendation = Number.isFinite(recommendationInput)
+              ? Math.max(0, Math.min(100, Math.round(recommendationInput)))
+              : (existing ? getResumeRecommendationScore(existing) : 50);
+            const slug = existing ? existing.slug : slugify(title);
+
+            const record = {
+              id: existing ? existing.id : 'post-' + Date.now(),
+              slug,
+              title,
+              category,
+              date: existing ? existing.date : new Date().toISOString().slice(0, 10),
+              readTime: estimateReadTime(body),
+              coverTheme,
+              coverImage: uploadedImageDataUrl,
+              excerpt,
+              body,
+              resumeRecommendation,
+            };
+
+            if (existing) {
+              state.posts = state.posts.map((p) => (p.id === existing.id ? record : p));
+            } else {
+              state.posts = [record, ...state.posts];
+            }
+            savePosts();
+            closeModal();
+            renderCurrentRoute();
+
+            try {
+              if (state.ghConfig.token) {
+                if (uploadedFilename && uploadedImageDataUrl.includes(',')) {
+                  await githubPutFile(
+                    `public/images/${uploadedFilename}`,
+                    uploadedImageDataUrl.split(',')[1],
+                    `chore(media): upload ${uploadedFilename}`
+                  );
+                }
+                const ghRes = await githubPutFile(
+                  `content/posts/${slug}.json`,
+                  utf8ToBase64(JSON.stringify(record, null, 2)),
+                  `content(blog): ${existing ? 'update' : 'publish'} ${title}`
+                );
+                if (ghRes.committed) {
+                  showToast('Saved locally and committed to GitHub repository.');
+                  return;
+                }
+              }
+            } catch (err) {
+              console.warn('GitHub commit skipped:', err);
+            }
+            showToast(existing ? 'Article updated locally.' : 'Article published locally.');
+          });
+        }
+      }
+
+      /* =========================================================================
+         6. SCROLL REVEAL, BACK-TO-TOP & INTERACTION BINDINGS
+         ========================================================================= */
+      let scrollRevealObserver = null;
+
+      function initScrollReveal() {
+        if (scrollRevealObserver) {
+          scrollRevealObserver.disconnect();
+        }
+        const targets = document.querySelectorAll('.reveal-on-scroll');
+        if (!targets.length) return;
+
+        if ('IntersectionObserver' in window) {
+          scrollRevealObserver = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -16px 0px' }
+          );
+          targets.forEach((el) => scrollRevealObserver.observe(el));
+        } else {
+          targets.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      function initImpactCounters() {
+        const strip = document.getElementById('impact-strip');
+        if (!strip) return;
+        const targets = strip.querySelectorAll('[data-count-target]');
+        if (!targets.length) return;
+
+        const runCount = () => {
+          targets.forEach((el) => {
+            const end = Number(el.getAttribute('data-count-target')) || 0;
+            const suffix = el.getAttribute('data-count-suffix') || '';
+            const useComma = el.getAttribute('data-count-comma') === 'true';
+            const duration = 1150;
+            const start = performance.now();
+
+            const tick = (now) => {
+              const progress = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = Math.round(end * eased);
+              const formatted = useComma ? current.toLocaleString('en-US') : String(current);
+              el.textContent = `${formatted}${suffix}`;
+              if (progress < 1) {
+                requestAnimationFrame(tick);
+              }
+            };
+            requestAnimationFrame(tick);
+          });
+        };
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries, observer) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                runCount();
+                observer.disconnect();
+              }
+            },
+            { threshold: 0.28 }
+          );
+          io.observe(strip);
+        } else {
+          runCount();
+        }
+      }
+
+      function bindDynamicEvents() {
+        document.querySelectorAll('[data-faq-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-faq-toggle'));
+            state.openFaq = state.openFaq === idx ? -1 : idx;
+            document.querySelectorAll('.faq-item').forEach((item, i) => {
+              const open = i === state.openFaq;
+              item.setAttribute('data-open', open ? 'true' : 'false');
+              const trigger = item.querySelector('[data-faq-toggle]');
+              if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+          });
+        });
+
+        initImpactCounters();
+        initScrollReveal();
+
+        // Open article rich reading view
+        document.querySelectorAll('[data-open-post]').forEach((el) => {
+          el.addEventListener('click', (event) => {
+            // Some article triggers are real links; prevent the fallback hash
+            // navigation so the reader opens in place without a page jump.
+            event.preventDefault();
+            openPostReader(el.getAttribute('data-open-post'));
+          });
+        });
+
+        // About competency filter pills
+        document.querySelectorAll('[data-about-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.aboutFilter = btn.getAttribute('data-about-filter') || 'All';
+            renderCurrentRoute({ preserveScroll: true });
+          });
+        });
+
+        // Booking triggers inside pages
+        document.querySelectorAll('[data-trigger-booking]').forEach((btn) => {
+          btn.addEventListener('click', openBookingModal);
+        });
+
+        // Blog category filters
+        document.querySelectorAll('[data-blog-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.blogCategory = btn.getAttribute('data-blog-cat') || 'All';
+            renderCurrentRoute({ preserveScroll: true });
+          });
+        });
+
+        // Blog live search input (preserving caret focus)
+        const searchInput = document.getElementById('blog-search-input');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            const pos = e.target.selectionStart;
+            state.blogSearch = val;
+            renderCurrentRoute({ preserveScroll: true });
+            const restored = document.getElementById('blog-search-input');
+            if (restored) {
+              restored.focus();
+              try {
+                restored.setSelectionRange(pos, pos);
+              } catch {
+                // Ignore selection errors on search inputs
+              }
+            }
+          });
+        }
+
+        // Admin inline actions on Blog page
+        const newPostBtn = document.getElementById('btn-new-post');
+        if (newPostBtn) newPostBtn.addEventListener('click', () => openPostEditor(null));
+
+        const cmsSettingsBtn = document.getElementById('btn-open-cms-settings');
+        if (cmsSettingsBtn) cmsSettingsBtn.addEventListener('click', openAdminModal);
+
+        document.querySelectorAll('[data-edit-post]').forEach((btn) => {
+          btn.addEventListener('click', () => openPostEditor(btn.getAttribute('data-edit-post')));
+        });
+
+        document.querySelectorAll('[data-delete-post]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-post');
+            state.posts = state.posts.filter((p) => p.id !== id);
+            savePosts();
+            renderCurrentRoute();
+            showToast('Article deleted from local feed.');
+          });
+        });
+
+        // Resume print PDF trigger
+        const printBtn = document.getElementById('btn-print-resume');
+        if (printBtn) {
+          printBtn.addEventListener('click', () => window.print());
+        }
+      }
+
+      function renderCurrentRoute(options = {}) {
+        const root = document.getElementById('app-root');
+        if (!root) return;
+        const scrollPosition = window.scrollY;
+        updateActiveNav();
+        updateAdminBadge();
+
+        if (state.route === 'about') {
+          root.innerHTML = renderAboutPage();
+        } else if (state.route === 'blog') {
+          root.innerHTML = renderBlogPage();
+        } else if (state.route === 'resume') {
+          root.innerHTML = renderResumePage();
+        } else {
+          root.innerHTML = renderHomePage();
+        }
+        if (options.preserveScroll) {
+          // Re-rendering a filter/search result should not send the reader
+          // back to the page header. The browser clamps if the page becomes shorter.
+          window.scrollTo({ top: scrollPosition, left: 0, behavior: 'instant' });
+        } else {
+          scrollToTopImmediate();
+        }
+        bindDynamicEvents();
+      }
+
+      /* Bootstrap Application */
+      document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+
+      const bookBtn = document.getElementById('btn-book-session');
+      if (bookBtn) bookBtn.addEventListener('click', openBookingModal);
+
+      const lockBtn = document.getElementById('btn-admin-lock');
+      if (lockBtn) lockBtn.addEventListener('click', openAdminModal);
+
+      const mobileBtn = document.getElementById('btn-mobile-menu');
+      const closeMobileBtn = document.getElementById('btn-close-mobile-menu');
+      const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+      const mobilePanel = document.getElementById('mobile-drawer-panel');
+
+      if (mobileBtn) mobileBtn.addEventListener('click', openMobileDrawer);
+      if (closeMobileBtn) closeMobileBtn.addEventListener('click', closeMobileDrawer);
+      if (mobileBackdrop) mobileBackdrop.addEventListener('click', closeMobileDrawer);
+      if (mobilePanel) {
+        mobilePanel.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', closeMobileDrawer);
+        });
+      }
+
+      const backToTopBtn = document.getElementById('btn-back-to-top');
+      if (backToTopBtn) {
+        const toggleBackToTop = () => {
+          backToTopBtn.classList.toggle('is-visible', window.scrollY > 260);
+        };
+        window.addEventListener('scroll', toggleBackToTop, { passive: true });
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+        });
+        toggleBackToTop();
+      }
+
+      window.addEventListener('hashchange', () => {
+        closeMobileDrawer();
+        state.route = resolveRouteFromHash();
+        renderCurrentRoute();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          closeMobileDrawer();
+        }
+      });
+
+      state.route = resolveRouteFromHash();
+      renderCurrentRoute();
+    })();
+  </script>
 </body>
 </html>
-
